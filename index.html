@@ -16,7 +16,12 @@
     --max: 1080px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    html { scroll-snap-type: y mandatory; }
+    .hero, section { scroll-snap-align: start; }
+    footer { scroll-snap-align: end; }
+  }
   body { font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif; color: var(--body); background: var(--bg);
          line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
@@ -41,19 +46,20 @@
   .facts span { background: var(--soft); border-radius: 999px; padding: 8px 18px; font-size: 15px; }
   .facts b { color: var(--ac); }
 
-  section { padding: 96px 0; }
+  section { padding: clamp(36px, 6.5vh, 88px) 0; }
   section.soft { background: var(--soft); }
   .eyebrow { font-size: 14px; font-weight: 700; color: var(--sub); letter-spacing: .08em; }
-  h2 { font-size: clamp(28px, 3.6vw, 38px); color: var(--ink); line-height: 1.35; margin: 10px 0 48px; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(26px, 3.2vw, 34px); color: var(--ink); line-height: 1.35; margin: 6px 0 clamp(16px, 3.5vh, 40px); letter-spacing: -0.01em; }
 
   /* 일하는 방식 */
   .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .way { background: #fff; border-radius: 16px; padding: 32px 28px; }
+  .way { background: #fff; border-radius: 16px; padding: 24px 24px 18px; }
+  .way .no { display: none; }
   .way .no { font-size: 14px; font-weight: 800; color: var(--sub); }
-  .way h3 { font-size: 22px; color: var(--ink); margin: 8px 0 14px; line-height: 1.4; }
-  .way p { font-size: 15.5px; }
-  .way ul { list-style: none; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
-  .way li { font-size: 14.5px; padding: 6px 0 6px 14px; position: relative; }
+  .way h3 { font-size: 20px; color: var(--ink); margin: 4px 0 8px; line-height: 1.4; }
+  .way p { font-size: 14.5px; line-height: 1.6; }
+  .way ul { list-style: none; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .way li { font-size: 13.5px; line-height: 1.55; padding: 4px 0 4px 14px; position: relative; }
   .way li::before { content: ""; position: absolute; left: 0; top: 15px; width: 5px; height: 5px; background: var(--sub); border-radius: 1px; }
   .way li .p { color: var(--sub); }
 
@@ -88,21 +94,25 @@
   /* 걸어온 길 */
   .path { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
   .timeline { list-style: none; border-left: 2px solid var(--line); }
-  .timeline li { position: relative; padding: 0 0 26px 26px; }
+  .timeline li { position: relative; padding: 0 0 14px 26px; line-height: 1.55; }
   .timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--sub); }
   .timeline li.big::before { border-color: var(--ink); background: var(--ink); }
   .timeline .d { font-size: 14px; color: var(--sub); }
   .timeline .t { font-weight: 700; color: var(--ink); }
   .timeline .s { font-size: 15px; }
-  .side h3 { font-size: 18px; color: var(--ink); margin-bottom: 12px; }
-  .side ul { list-style: none; margin-bottom: 36px; }
-  .side li { font-size: 15px; padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; font-weight: 600; color: var(--body); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tabs button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .side [role="tabpanel"][hidden] { display: none; }
+  .side ul { list-style: none; }
+  .side li { font-size: 15px; padding: 6px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; }
   .side li .d { color: var(--sub); min-width: 64px; font-size: 14px; padding-top: 1px; }
   .tools { display: flex; flex-wrap: wrap; gap: 8px; }
   .tools span { font-size: 14px; background: var(--soft); border-radius: 6px; padding: 4px 10px; }
 
   /* 연락 */
-  .contact { text-align: center; padding: 110px 0; }
+  .contact { text-align: center; padding: clamp(56px, 12vh, 110px) 0; }
   .contact h2 { margin-bottom: 18px; }
   .contact p { font-size: 17px; }
   .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
@@ -110,11 +120,188 @@
   .contact .links a.main { background: var(--ink); color: #fff; border-color: var(--ink); }
   footer { text-align: center; font-size: 13px; color: var(--sub); padding: 0 0 40px; }
 
+
+  /* ---- 수달 캐릭터: 섹션마다 그 자리에서 걷고, 스티커를 붙이고, 팻말을 들고, 슬라이드를 끌어내리며 소개 ---- */
+  .hero .wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: center; }
+  .buddy { justify-self: center; width: 250px; }
+  .actor { position: relative; width: 190px; display: flex; flex-direction: column; align-items: center; border: 0; background: none; padding: 0;
+           cursor: pointer; font: inherit; color: inherit; transition: transform 1.3s cubic-bezier(.45,.05,.55,.95), opacity .4s; }
+  .actor:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; border-radius: 12px; }
+  .actor .say { position: relative; z-index: 2; align-self: stretch; min-height: 48px; margin-bottom: 10px; background: #fff; color: var(--ink);
+                border-radius: 16px; padding: 11px 14px; font-size: 14.5px; font-weight: 600; line-height: 1.5; text-align: left;
+                box-shadow: 0 8px 24px rgba(17,24,39,.14); transition: opacity .2s; }
+  .actor .say::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: #fff; transform: rotate(45deg); }
+  .actor .say.empty { opacity: 0; }
+  .actor .say small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--sub); }
+  .pal-wrap { position: relative; width: 140px; transform-origin: 50% 100%; }
+  .pal { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: breathe 3.2s ease-in-out infinite; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+  .actor.talking .pal { animation: chatter .3s ease-in-out infinite alternate; }
+  .actor.walking .pal { animation: waddle .32s ease-in-out infinite alternate; }
+  .actor.flip .pal { scale: -1 1; }
+  .pal-wrap.swap { animation: swap .5s cubic-bezier(.3,1.5,.5,1); }
+  .floor { width: 64%; height: 12px; margin-top: -6px; border-radius: 50%; background: radial-gradient(closest-side, rgba(17,24,39,.16), transparent); }
+  .sign-text { position: absolute; display: none; align-items: center; justify-content: center; padding: 4px 6px;
+               text-align: center; font-size: 15px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+  .actor.has-text .sign-text { display: flex; }
+  .actor.dashing .pal { animation: dashbob .12s linear infinite alternate; }
+  @keyframes dashbob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+  .sign-text b { color: var(--ac); }
+  .buddy .actor { width: 250px; }
+  .buddy .pal-wrap { width: 200px; }
+  .buddy .say { font-size: 15.5px; min-height: 52px; }
+  .buddy .actor { transition: transform .9s cubic-bezier(.15,.8,.3,1); }
+  .walkway .actor { opacity: 0; }
+
+  /* 일하는 방식: 카드 위를 걸으며 스티커 붙이기 */
+  .walkway { position: relative; height: 128px; margin-top: -12px; }
+  .walkway .actor { width: 116px; }
+  .walkway .pal-wrap { width: 104px; }
+  .walkway .say { position: absolute; left: 100%; bottom: 54px; width: 250px; margin: 0 0 0 8px; }
+  .walkway .say::after { left: -6px; bottom: 18px; margin-left: 0; }
+  .walkway .actor.sayleft .say { left: auto; right: 100%; margin: 0 8px 0 0; }
+  .walkway .actor.sayleft .say::after { left: auto; right: -6px; }
+  .walkway .actor { position: absolute; left: 0; bottom: 0; }
+  .way { position: relative; }
+  .sticker { position: absolute; top: -18px; left: 118px; padding: 6px 14px; border-radius: 8px; background: #ffe7a3; color: var(--ink); font-size: 14px; font-weight: 800;
+             box-shadow: 0 4px 12px rgba(17,24,39,.14); opacity: 0; transform: rotate(-6deg) scale(0); pointer-events: none; }
+  .sticker.on { animation: stamp .6s cubic-bezier(.3,1.6,.5,1) forwards; }
+  @keyframes stamp { 0% { opacity: 0; transform: translate(-40px, -80px) rotate(-30deg) scale(.5); } 60% { opacity: 1; transform: rotate(-6deg) scale(1.25); } 100% { opacity: 1; transform: rotate(-6deg) scale(1); } }
+
+  /* 프로젝트: 역할 고르기 + 옆에 선 수달 */
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
+  .head-row h2 { margin-bottom: 20px; }
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: #fff; color: var(--body); border-radius: 999px;
+          padding: 8px 16px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .chip i { font-style: normal; font-size: 13px; color: var(--sub); }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.on i { color: #cbd5e1; }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .count { margin-top: 12px; font-size: 14px; color: var(--sub); }
+  .count b { color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 2px 9px; }
+  .t-ai { color: #7c3aed; } .tag.t-ai { background: #f1eafe; }
+  .t-sv { color: #0f766e; } .tag.t-sv { background: #e2f5f2; }
+  .t-fe { color: #c2410c; } .tag.t-fe { background: #fdeee5; }
+  .t-iot { color: #4d7c0f; } .tag.t-iot { background: #edf5e0; }
+  .t-pm { color: #be185d; } .tag.t-pm { background: #fce8f1; }
+  .card[hidden] { display: none; }
+  /* 처음에는 짧게, 누르면 펼치기 */
+  .projects { grid-template-columns: repeat(4, 1fr); gap: 16px; grid-auto-flow: dense; }
+  .card { cursor: pointer; transition: box-shadow .2s, border-color .2s; }
+  .card:hover { border-color: #cbd5e1; box-shadow: 0 10px 24px rgba(17,24,39,.08); }
+  .card .shot { height: 132px; padding: 12px; gap: 6px; }
+  .card .shot.text { padding: 10px 12px; gap: 4px; justify-content: center; }
+  .card .shot.text div { font-size: 12px; padding: 3px 8px; }
+  .card .shot.text div span { display: none; }
+  .card .body { padding: 16px 18px 16px; }
+  .card .when { font-size: 12.5px; }
+  .card h3 { font-size: 17px; line-height: 1.4; }
+  .card .one { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .more[hidden] { display: none; }
+  .open-btn { margin-top: auto; padding-top: 12px; align-self: flex-start; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--ac); cursor: pointer; }
+  .open-btn::after { content: " +"; }
+  .open-btn:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: 4px; }
+  .card.open { grid-column: 1 / -1; flex-direction: row; cursor: default; }
+  .card.open .shot { width: 42%; flex: none; height: auto; min-height: 300px; padding: 20px; }
+  .card.open .shot.text div { font-size: 14px; padding: 8px 14px; }
+  .card.open .shot.text div span { display: inline; }
+  .card.open .body { padding: 26px 30px 24px; }
+  .card.open h3 { font-size: 22px; }
+  .card.open .one { font-size: 15.5px; display: block; }
+  .card.open .open-btn::after { content: " -"; }
+  .card .more .result { margin-top: 14px; }
+  @media (max-width: 1000px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+  .card .body { padding: 14px 16px; }
+  .tags { margin-bottom: 6px; }
+  .card .one { -webkit-line-clamp: 2; }
+  .open-btn { padding-top: 8px; }
+  .head-row { margin-bottom: 18px; }
+  .head-row h2 { margin-bottom: 12px; }
+  .count { margin-top: 0; }
+  .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+  .card .when { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card.open .when { white-space: normal; }
+  section { padding: clamp(32px, 5vh, 88px) 0; }
+  .head-row .pbuddy .say { right: 100%; bottom: 36px; width: 240px; margin: 0 6px 0 0; }
+  .head-row .pbuddy .say::after { left: auto; right: -6px; bottom: 16px; }
+  .pbuddy .pal-wrap { width: 94px; }
+  .pbuddy, .pbuddy .actor { width: 112px; }
+  .timeline li { padding-bottom: 10px; }
+  .timeline .s { font-size: 14px; line-height: 1.5; }
+  .pbuddy .pal-wrap { width: 104px; }
+  .pbuddy .actor { width: 130px; }
+  .pbuddy { width: 130px; }
+  @media (min-width: 861px) and (max-height: 900px) { .card:not(.open) .shot { display: none; } }
+  .pbuddy { flex: none; width: 150px; }
+  .pbuddy .actor { width: 150px; opacity: 0; }
+  .pbuddy .pal-wrap { width: 124px; }
+  .pbuddy .say { position: absolute; right: -10px; bottom: 100%; width: 240px; margin: 0 0 4px; }
+  .pbuddy .say::after { left: auto; right: 58px; }
+
+  /* 섹션마다 순서대로 떠오르기 */
+  .reveal { opacity: 0; transform: translateY(-22px); transition: opacity .45s ease, transform .5s cubic-bezier(.3,1.4,.5,1); }
+  .reveal.shown { opacity: 1; transform: none; }
+  .eyebrow .n { color: var(--ac); margin-right: 10px; }
+  nav { position: sticky; }
+  nav .bar { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--ac); transform-origin: 0 50%; transform: scaleX(0); }
+  nav ul a.on { color: var(--ink); font-weight: 700; }
+
+  /* 이야기, 걸어온 길: 그 자리에 서서 */
+  .stand { display: flex; justify-content: flex-start; margin-top: 36px; }
+  .stand .actor { width: 210px; }
+  .stand .pal-wrap { width: 172px; }
+  .stand .actor { opacity: 0; transform: translateY(24px); }
+  .stand .actor.in, .peekstage .actor.in, .walkway .actor.in, .pbuddy .actor.in { opacity: 1; }
+  .pbuddy .actor { transform: translateY(24px); }
+  .stand .actor.in, .pbuddy .actor.in { transform: none; transition: transform .6s cubic-bezier(.3,1.35,.5,1), opacity .4s; }
+
+  /* 연락: 벽 뒤에서 빼꼼 */
+  .contact { position: relative; overflow: hidden; }
+  .peekstage { position: absolute; right: 2vw; bottom: 24px; }
+  .peekstage .actor { opacity: 0; transform: translateX(70%); transition: transform .8s cubic-bezier(.3,1.3,.5,1), opacity .4s; }
+  .peekstage .actor.in { transform: none; }
+
+  /* 수달 동작: 폴짝, 상자 나르기, 가리킨 것 콕콕 */
+  .actor.hop { animation: hop .7s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes hop { 0%, 100% { translate: 0 0; } 35% { translate: 0 -30px; } 60% { translate: 0 0; } 75% { translate: 0 -8px; } }
+  .actor.carry .pal { animation: waddle .22s ease-in-out infinite alternate; }
+  .actor.carry { animation: carry 1.4s ease-in-out; }
+  @keyframes carry { 0%, 100% { translate: 0 0; } 50% { translate: 26px 0; } }
+  .poke { animation: poke .7s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes poke { 0%, 100% { scale: 1; } 40% { scale: 1.06; } }
+  .way li.poke, .timeline li.poke, .story .k.poke { animation: pokeline .7s ease; }
+  @keyframes pokeline { 0%, 100% { background: transparent; } 40% { background: #fff3c4; } }
+  .story .k { border-radius: 4px; }
+  @keyframes breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-3px) scale(1.012, .99); } }
+  @keyframes chatter { from { transform: rotate(-1.6deg) translateY(0); } to { transform: rotate(1.6deg) translateY(-4px); } }
+  @keyframes waddle { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-6px); } }
+  @keyframes swap { 0% { transform: scale(.86, .72); opacity: .4; } 55% { transform: scale(1.05, 1.08); opacity: 1; } 100% { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pal, .pal-wrap, .sticker.on, .actor.hop, .actor.carry, .poke { animation: none !important; }
+    .sticker.on { opacity: 1; transform: rotate(-6deg); }
+    .actor, .stand .actor, .peekstage .actor, .reveal { transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
   @media (max-width: 860px) {
     nav ul { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 64px; }
+    .buddy, .buddy .actor { width: 230px; }
+    .buddy .pal-wrap { width: 170px; }
+    .head-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .pbuddy { align-self: flex-end; margin-top: 60px; }
+    .head-row .pbuddy .say { width: 200px; }
+    .walkway .say { width: 190px; }
+    .peekstage { position: static; display: flex; justify-content: center; margin-top: 40px; }
+    .stand { justify-content: center; }
     .hero { padding: 80px 0 64px; }
     section { padding: 72px 0; }
     .ways, .projects, .story, .path { grid-template-columns: 1fr; }
+    .card.open { flex-direction: column; }
+    .card.open .shot { width: auto; min-height: 0; height: 220px; }
     .story, .path { gap: 32px; }
   }
 </style>
@@ -131,10 +318,12 @@
       <li><a href="#contact">연락</a></li>
     </ul>
   </div>
+  <span class="bar" aria-hidden="true"></span>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
+    <div>
     <p class="hello">안녕하세요, 김은별입니다.</p>
     <h1><span class="k">불편</span>에서 시작하고,<br><span class="k">판단</span>은 직접 합니다.</h1>
     <p class="lead">사람들이 실제로 겪는 불편에서 문제를 찾고, AI에게 맡길 일과 제가 정하고 확인할 일을 나눠 끝까지 만듭니다.
@@ -145,15 +334,21 @@
       <span>수상 <b>7건</b></span>
       <span>학술대회 포스터 논문 <b>3편</b></span>
     </div>
+    </div>
+    <div class="buddy">
+      <button class="actor" type="button" data-sec="top" aria-label="수달에게 다음 이야기 듣기"><span class="say empty" aria-live="polite"></span><span class="pal-wrap"><img class="pal" src="img/otter/dash.webp" alt="" width="295" height="237"><span class="sign-text" aria-hidden="true"></span></span><span class="floor"></span></button>
+    </div>
   </div>
 </header>
 
 <section class="soft" id="ways">
   <div class="wrap">
-    <p class="eyebrow">HOW I WORK</p>
+    <p class="eyebrow"><span class="n">01</span>HOW I WORK</p>
     <h2>제가 일하는 방식은 세 가지입니다</h2>
+    <div class="walkway" id="walkway"><button class="actor" type="button" data-sec="ways" aria-label="수달에게 다음 이야기 듣기"><span class="say empty" aria-live="polite"></span><span class="pal-wrap"><img class="pal" src="img/otter/dash.webp" alt="" width="295" height="237"><span class="sign-text" aria-hidden="true"></span></span><span class="floor"></span></button></div>
     <div class="ways">
       <div class="way">
+        <span class="sticker" aria-hidden="true">불편 먼저</span>
         <p class="no">01</p>
         <h3>사람의 <span class="k">불편</span>에서 시작합니다</h3>
         <p>만들고 싶은 것보다, 쓰는 사람이 실제로 불편해하는 것을 먼저 확인합니다.</p>
@@ -164,6 +359,7 @@
         </ul>
       </div>
       <div class="way">
+        <span class="sticker" aria-hidden="true">기준은 직접</span>
         <p class="no">02</p>
         <h3>AI에게 맡길 일과 <span class="k">제가 정할 일</span>을 나눕니다</h3>
         <p>AI는 잘하는 일만 맡기고, 틀리면 안 되는 숫자와 기준은 규칙과 서버가 정하게 설계합니다.</p>
@@ -174,6 +370,7 @@
         </ul>
       </div>
       <div class="way">
+        <span class="sticker" aria-hidden="true">직접 확인</span>
         <p class="no">03</p>
         <h3>직접 <span class="k">확인</span>하고 끝까지 갑니다</h3>
         <p>"잘 될 것 같다"가 아니라, 같은 기준으로 비교하고 직접 써 본 뒤에 다음으로 넘어갑니다.</p>
@@ -189,7 +386,11 @@
 
 <section id="story">
   <div class="wrap story">
-    <p class="quote">한 번 함께 일한 회사가<br><span class="k">1년 뒤 다시</span> 연락을 주었습니다.</p>
+    <div>
+      <p class="eyebrow"><span class="n">02</span>STORY</p>
+      <p class="quote">한 번 함께 일한 회사가<br><span class="k">1년 뒤 다시</span> 연락을 주었습니다.</p>
+      <div class="stand"><button class="actor" type="button" data-sec="story" aria-label="수달에게 다음 이야기 듣기"><span class="say empty" aria-live="polite"></span><span class="pal-wrap"><img class="pal" src="img/otter/dash.webp" alt="" width="295" height="237"><span class="sign-text" aria-hidden="true"></span></span><span class="floor"></span></button></div>
+    </div>
     <div>
       <p>대학 시절 교수님 추천으로 케이에스텍의 회사 웹사이트를 맡아, 디자인부터 배포까지 혼자 만들었습니다.
         일을 마칠 때는 회사가 직접 고칠 수 있도록 <span class="k">유지보수 가이드</span>를 만들어 전달했습니다.</p>
@@ -202,59 +403,87 @@
 
 <section class="soft" id="projects">
   <div class="wrap">
-    <p class="eyebrow">PROJECTS</p>
-    <h2>이렇게 만들어 왔습니다</h2>
+    <div class="head-row">
+      <div>
+        <p class="eyebrow"><span class="n">03</span>PROJECTS</p>
+        <h2>이렇게 만들어 왔습니다</h2>
+        <div class="filter-row">
+        <div class="filter" role="group" aria-label="맡은 역할로 프로젝트 고르기">
+          <button type="button" class="chip on" data-role="all" aria-pressed="true">전체 <i>8</i></button>
+          <button type="button" class="chip" data-role="pm" aria-pressed="false"><span class="dot t-pm"></span>기획 <i></i></button>
+          <button type="button" class="chip" data-role="ai" aria-pressed="false"><span class="dot t-ai"></span>AI <i></i></button>
+          <button type="button" class="chip" data-role="sv" aria-pressed="false"><span class="dot t-sv"></span>서버 <i></i></button>
+          <button type="button" class="chip" data-role="fe" aria-pressed="false"><span class="dot t-fe"></span>프론트 <i></i></button>
+          <button type="button" class="chip" data-role="iot" aria-pressed="false"><span class="dot t-iot"></span>IoT, 로봇 <i></i></button>
+        </div>
+        <p class="count" aria-live="polite"><b>8개</b> 보는 중 | 색 태그는 제가 맡은 역할입니다</p>
+        </div>
+      </div>
+      <div class="pbuddy"><button class="actor" type="button" data-sec="projects" aria-label="수달에게 다음 이야기 듣기"><span class="say empty" aria-live="polite"></span><span class="pal-wrap"><img class="pal" src="img/otter/dash.webp" alt="" width="295" height="237"><span class="sign-text" aria-hidden="true"></span></span><span class="floor"></span></button></div>
+    </div>
     <div class="projects">
 
-      <article class="card">
+      <article class="card" data-roles="pm ai sv">
         <div class="shot"><img src="img/od2.jpg" alt="오디 추천 후보 화면"><img src="img/od.jpg" alt="오디 추천 이유 화면"><img src="img/od3.jpg" alt="오디 장소 확정 화면"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-pm">기획</span><span class="tag t-ai">AI</span><span class="tag t-sv">서버</span></p>
           <p class="when">2026.11 ~ 진행 중 | 팀 프로젝트 3인</p>
           <h3>오디(O'D): 약속 동네 추천 서비스</h3>
           <p class="one">두 사람의 일정, 출발지, 분위기로 서울 대표 동네 101곳 중 약속 장소를 추천합니다. (웹, Android)</p>
-          <p class="role">역할: 서버와 데이터 연결, 추천 로직 설계 | <b>기여도 100%</b></p>
-          <ul>
-            <li>후보와 순서는 <span class="k">계산</span>이 정하고, Gemini는 추천 이유만 작성</li>
-            <li>장소 추천 기준과 추천 말투 예시 30개를 <span class="k">직접 정함</span></li>
-            <li>출발지 검색은 표를 먼저, 없을 때만 카카오 검색으로 결정</li>
-          </ul>
-          <p class="result">Google Play 비공개 테스트 <span class="k">테스터 12명</span>, 데이터 통합 장애 <span class="k">24분 안에 복구</span></p>
+          <div class="more" id="more-0" hidden>
+            <p class="role">역할: 서버와 데이터 연결, 추천 로직 설계 | <b>기여도 100%</b></p>
+            <ul>
+              <li>후보와 순서는 <span class="k">계산</span>이 정하고, Gemini는 추천 이유만 작성</li>
+              <li>장소 추천 기준과 추천 말투 예시 30개를 <span class="k">직접 정함</span></li>
+              <li>출발지 검색은 표를 먼저, 없을 때만 카카오 검색으로 결정</li>
+            </ul>
+            <p class="result">Google Play 비공개 테스트 <span class="k">테스터 12명</span>, 데이터 통합 장애 <span class="k">24분 안에 복구</span></p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-0">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="pm ai">
         <div class="shot"><img src="img/jb.jpg" alt="재볼.LAB 채팅 추천 화면"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-pm">기획</span><span class="tag t-ai">AI</span></p>
           <p class="when">2026.11 (8일) | 팀 프로젝트 3인</p>
           <h3>재볼.LAB: 치수 맞춤 의류 추천</h3>
           <p class="one">신체 치수 대비 부위별 여유(cm)와 최종가로 옷 3벌을 추천하는 웹입니다.</p>
-          <p class="role">역할: 개발 주도, 통합, 일정 관리 | <b>기여도 팀 40%</b></p>
-          <ul>
-            <li>설문 32명 중 <span class="k">21명(66%)</span>이 최근 1년 사이즈 실패</li>
-            <li>"<span class="k">AI는 숫자를 만들지 않는다</span>" 원칙을 직접 정함</li>
-            <li>Jira로 팀원 할 일을 나눠 표시하고 개발 방향을 잡음</li>
-          </ul>
-          <p class="result">상품 <span class="k">975개</span> 시뮬레이션으로 기준 변경 영향을 미리 확인 (558개에서 74개로 줄어 보류)</p>
+          <div class="more" id="more-1" hidden>
+            <p class="role">역할: 개발 주도, 통합, 일정 관리 | <b>기여도 팀 40%</b></p>
+            <ul>
+              <li>설문 32명 중 <span class="k">21명(66%)</span>이 최근 1년 사이즈 실패</li>
+              <li>"<span class="k">AI는 숫자를 만들지 않는다</span>" 원칙을 직접 정함</li>
+              <li>Jira로 팀원 할 일을 나눠 표시하고 개발 방향을 잡음</li>
+            </ul>
+            <p class="result">상품 <span class="k">975개</span> 시뮬레이션으로 기준 변경 영향을 미리 확인 (558개에서 74개로 줄어 보류)</p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-1">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="pm ai sv fe">
         <div class="shot"><img src="img/di.jpg" alt="AI 다이어리 오늘 화면"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-pm">기획</span><span class="tag t-ai">AI</span><span class="tag t-sv">서버</span><span class="tag t-fe">프론트</span></p>
           <p class="when">2026.09 ~ 10 | 개인 프로젝트</p>
           <h3>AI 다이어리: 말하듯 기록하는 다이어리</h3>
           <p class="one">말하거나 적은 기록을 AI가 소비, 일정, 할 일, 사건으로 나눠 주는 웹앱입니다.</p>
-          <p class="role">역할: 기획부터 배포까지 | <b>기여도 100%</b></p>
-          <ul>
-            <li>모델은 기록 종류 구분, <span class="k">금액과 날짜는 서버</span>가 계산</li>
-            <li>직접 테스트로 문제를 찾고, 수정은 AI 코딩 도구에 맡긴 뒤 결과 확인</li>
-          </ul>
-          <p class="result">약 <span class="k">4주</span> 만에 Vercel 배포</p>
-          <p class="link">저장소 비공개, 면접 때 화면 시연 가능</p>
+          <div class="more" id="more-2" hidden>
+            <p class="role">역할: 기획부터 배포까지 | <b>기여도 100%</b></p>
+            <ul>
+              <li>모델은 기록 종류 구분, <span class="k">금액과 날짜는 서버</span>가 계산</li>
+              <li>직접 테스트로 문제를 찾고, 수정은 AI 코딩 도구에 맡긴 뒤 결과 확인</li>
+            </ul>
+            <p class="result">약 <span class="k">4주</span> 만에 Vercel 배포</p>
+            <p class="link">저장소 비공개, 면접 때 화면 시연 가능</p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-2">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="ai iot">
         <div class="shot text">
           <div>타정기, DAQ 센서 <span>타정압, 배출압 측정</span></div>
           <div>LabVIEW 서버 <span>27바이트 메시지</span></div>
@@ -262,77 +491,97 @@
           <div>회신, 기록 <span>1=OK / 0=NG, CSV</span></div>
         </div>
         <div class="body">
+          <p class="tags"><span class="tag t-ai">AI</span><span class="tag t-iot">IoT</span></p>
           <p class="when">2026.01 ~ 07 | 실무 경험, 연구보조원</p>
           <h3>케이에스텍: 불량 판정 프로그램 전환</h3>
           <p class="one">타정기 불량 판정 프로그램을 MATLAB에서 Python으로 옮기고, 장비 연동은 그대로 유지했습니다.</p>
-          <p class="role">역할: 판정 프로그램 개발, 장비 연동 | <b>기여도 100%</b> (실험은 지도교수와 공동)</p>
-          <ul>
-            <li>공식 사양서 없이 실험으로 TCP 통신 규약 분석</li>
-            <li>기존 판정을 재구현해 <span class="k">같은 데이터로 비교</span></li>
-          </ul>
-          <p class="result">기존 판정 일치율 <span class="k">87.1%</span> (기존 모델 85.2%), 현장 재학습 <span class="k">약 21초</span></p>
+          <div class="more" id="more-3" hidden>
+            <p class="role">역할: 판정 프로그램 개발, 장비 연동 | <b>기여도 100%</b> (실험은 지도교수와 공동)</p>
+            <ul>
+              <li>공식 사양서 없이 실험으로 TCP 통신 규약 분석</li>
+              <li>기존 판정을 재구현해 <span class="k">같은 데이터로 비교</span></li>
+            </ul>
+            <p class="result">기존 판정 일치율 <span class="k">87.1%</span> (기존 모델 85.2%), 현장 재학습 <span class="k">약 21초</span></p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-3">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="sv fe iot">
         <div class="shot"><img src="img/cf.jpg" alt="추적형 쿨링포그 프로토타입"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-sv">서버</span><span class="tag t-fe">프론트</span><span class="tag t-iot">IoT</span></p>
           <p class="when">2025.08 ~ 12 | 팀 프로젝트 5인 (타 대학 전자공학과 공동)</p>
           <h3>추적형 쿨링포그: 장치 제어 서버</h3>
           <p class="one">열화상으로 더운 개체를 찾아 물을 뿌리는 축사 냉방장치를 웹에서 보고 조작합니다.</p>
-          <p class="role">역할: 서버, 장치 통신, 웹 | <b>기여도 팀 30%</b></p>
-          <ul>
-            <li>장치와 웹을 <span class="k">서버 한 곳에서 중계</span>하자고 제안</li>
-            <li>전공이 다른 팀과 주고받을 메시지를 <span class="k">문서로 합의</span></li>
-          </ul>
-          <p class="result">온도 인식부터 실제 분무까지 시연 성공, <span class="k">DSC 프론티어 혁신상</span></p>
-          <p class="link"><a href="https://github.com/eunbel22/cooling-fog-dashboard">github.com/eunbel22/cooling-fog-dashboard</a></p>
+          <div class="more" id="more-4" hidden>
+            <p class="role">역할: 서버, 장치 통신, 웹 | <b>기여도 팀 30%</b></p>
+            <ul>
+              <li>장치와 웹을 <span class="k">서버 한 곳에서 중계</span>하자고 제안</li>
+              <li>전공이 다른 팀과 주고받을 메시지를 <span class="k">문서로 합의</span></li>
+            </ul>
+            <p class="result">온도 인식부터 실제 분무까지 시연 성공, <span class="k">DSC 프론티어 혁신상</span></p>
+            <p class="link"><a href="https://github.com/eunbel22/cooling-fog-dashboard">github.com/eunbel22/cooling-fog-dashboard</a></p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-4">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="fe">
         <div class="shot"><img src="img/kb.jpg" alt="Kirby 홈 시안 비교와 최종 화면"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-fe">프론트</span></p>
           <p class="when">2025.08 ~ 09 | 창업동아리 4인</p>
           <h3>Kirby: 테니스 훈련 로봇 앱</h3>
           <p class="one">공을 쏘고 주워 오는 테니스 훈련 로봇을 조작하고 기록을 보는 모바일 앱입니다.</p>
-          <p class="role">역할: 프론트 기틀, 앱 화면 | <b>기여도 앱 50%</b></p>
-          <ul>
-            <li>앱 프론트 기틀을 세우고 6개 화면 구현</li>
-            <li>색상 의견이 갈리자 <span class="k">피그마 시안</span>을 만들어 <span class="k">팀원 투표</span>로 결정</li>
-          </ul>
-          <p class="result">2025 KNU 창업경진대회 <span class="k">대상, 특별상</span></p>
-          <p class="link"><a href="https://github.com/SECOND-Kirby/Kirby-Client">github.com/SECOND-Kirby/Kirby-Client</a></p>
+          <div class="more" id="more-5" hidden>
+            <p class="role">역할: 프론트 기틀, 앱 화면 | <b>기여도 앱 50%</b></p>
+            <ul>
+              <li>앱 프론트 기틀을 세우고 6개 화면 구현</li>
+              <li>색상 의견이 갈리자 <span class="k">피그마 시안</span>을 만들어 <span class="k">팀원 투표</span>로 결정</li>
+            </ul>
+            <p class="result">2025 KNU 창업경진대회 <span class="k">대상, 특별상</span></p>
+            <p class="link"><a href="https://github.com/SECOND-Kirby/Kirby-Client">github.com/SECOND-Kirby/Kirby-Client</a></p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-5">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="fe iot">
         <div class="shot"><img src="img/tb.jpg" alt="박물관 가이드 로봇 관람 화면"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-fe">프론트</span><span class="tag t-iot">IoT</span></p>
           <p class="when">2025.07 | ROS2 교육과정 5인</p>
           <h3>박물관 가이드 로봇 (TurtleBot3, ROS2)</h3>
           <p class="one">관람객의 연령, 관심 분야, 관람 시간에 맞춰 전시물을 추천하고 로봇이 안내합니다.</p>
-          <p class="role">역할: 디스플레이 UI, 데모 시나리오 | <b>기여도 팀 20%</b></p>
-          <ul>
-            <li>팀원 모듈과 주고받을 <span class="k">ROS2 토픽</span>을 정의</li>
-            <li>로봇이 없는 PC에서도 <span class="k">시뮬레이션</span>으로 데모 점검</li>
-          </ul>
-          <p class="result">관람객 등록부터 추천 코스 안내, 관람 리포트까지 데모 완성</p>
+          <div class="more" id="more-6" hidden>
+            <p class="role">역할: 디스플레이 UI, 데모 시나리오 | <b>기여도 팀 20%</b></p>
+            <ul>
+              <li>팀원 모듈과 주고받을 <span class="k">ROS2 토픽</span>을 정의</li>
+              <li>로봇이 없는 PC에서도 <span class="k">시뮬레이션</span>으로 데모 점검</li>
+            </ul>
+            <p class="result">관람객 등록부터 추천 코스 안내, 관람 리포트까지 데모 완성</p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-6">자세히 보기</button>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-roles="ai sv">
         <div class="shot"><img src="img/pt.jpg" alt="Porty 프롬프트 단계별 답변 정확도 그래프"></div>
         <div class="body">
+          <p class="tags"><span class="tag t-ai">AI</span><span class="tag t-sv">서버</span></p>
           <p class="when">2025.03 ~ 12 | 캡스톤디자인 4인</p>
           <h3>Porty: RAG 대학 챗봇</h3>
           <p class="one">학교에 흩어진 학사, 셔틀, 식단 정보를 대신 찾아 답해 주는 챗봇입니다.</p>
-          <p class="role">역할: AI 서버 | <b>기여도 팀 25%</b></p>
-          <ul>
-            <li><span class="k">고정 평가 세트</span>로 프롬프트를 한 단계씩 비교</li>
-            <li>팀원의 Spring Boot 게이트웨이와 요청 형식을 맞춤</li>
-          </ul>
-          <p class="result">답변 정확도 <span class="k">30%에서 73%로</span>, 학술대회 포스터 논문 2편</p>
+          <div class="more" id="more-7" hidden>
+            <p class="role">역할: AI 서버 | <b>기여도 팀 25%</b></p>
+            <ul>
+              <li><span class="k">고정 평가 세트</span>로 프롬프트를 한 단계씩 비교</li>
+              <li>팀원의 Spring Boot 게이트웨이와 요청 형식을 맞춤</li>
+            </ul>
+            <p class="result">답변 정확도 <span class="k">30%에서 73%로</span>, 학술대회 포스터 논문 2편</p>
+          </div>
+          <button class="open-btn" type="button" aria-expanded="false" aria-controls="more-7">자세히 보기</button>
         </div>
       </article>
 
@@ -342,9 +591,15 @@
 
 <section id="path">
   <div class="wrap">
-    <p class="eyebrow">PATH</p>
-    <h2>걸어온 길</h2>
+    <div class="head-row">
+      <div>
+        <p class="eyebrow"><span class="n">04</span>PATH</p>
+        <h2>걸어온 길</h2>
+      </div>
+      <div class="pbuddy"><button class="actor" type="button" data-sec="path" aria-label="수달에게 다음 이야기 듣기"><span class="say empty" aria-live="polite"></span><span class="pal-wrap"><img class="pal" src="img/otter/walk.webp" alt="" width="295" height="237"><span class="sign-text" aria-hidden="true"></span></span><span class="floor"></span></button></div>
+    </div>
     <div class="path">
+      <div>
       <ul class="timeline">
         <li class="big"><p class="d">2026.07 ~ 지금</p><p class="t">멀티캠퍼스 AI.M 교육과정</p><p class="s">LLM, RAG, AI Agent와 AI 프로덕트 기획을 배우며 팀 프로젝트 재볼.LAB, 오디를 기획부터 배포까지</p></li>
         <li><p class="d">2026.09 ~ 10</p><p class="t">개인 프로젝트 AI 다이어리</p><p class="s">혼자 기획하고 4주 만에 배포</p></li>
@@ -352,9 +607,16 @@
         <li><p class="d">2025</p><p class="t">팀 프로젝트와 수상</p><p class="s">Porty, 쿨링포그, Kirby, 박물관 가이드 로봇</p></li>
         <li class="big"><p class="d">2024.09 ~ 12</p><p class="t">케이에스텍 개발부 인턴</p><p class="s">회사 웹사이트를 디자인부터 배포까지, 유지보수 가이드 전달</p></li>
       </ul>
+      </div>
       <div class="side">
-        <h3>수상 7건</h3>
-        <ul>
+        <div class="tabs" role="tablist" aria-label="수상, 자격증, 활동, 도구">
+          <button type="button" role="tab" id="tab-award" aria-controls="panel-award" aria-selected="true">수상 7</button>
+          <button type="button" role="tab" id="tab-cert" aria-controls="panel-cert" aria-selected="false" tabindex="-1">자격증 3</button>
+          <button type="button" role="tab" id="tab-act" aria-controls="panel-act" aria-selected="false" tabindex="-1">활동 3</button>
+          <button type="button" role="tab" id="tab-tool" aria-controls="panel-tool" aria-selected="false" tabindex="-1">도구</button>
+        </div>
+        <div role="tabpanel" id="panel-award" aria-labelledby="tab-award">
+          <ul>
           <li><span class="d">2026.02</span>KNU 우수창업동아리</li>
           <li><span class="d">2025.12</span>DSC 프론티어 혁신상 (쿨링포그)</li>
           <li><span class="d">2025.11</span>KNU 창업경진대회 대상, 특별상</li>
@@ -363,22 +625,26 @@
           <li><span class="d">2025.01</span>실전기술 창업캠프 우수상</li>
           <li><span class="d">2024.01</span>예비창업 장려상</li>
         </ul>
-        <h3>자격증</h3>
-        <ul>
+        </div>
+        <div role="tabpanel" id="panel-cert" aria-labelledby="tab-cert" hidden>
+          <ul>
           <li>SQLD</li>
           <li>정보처리기사</li>
           <li>컴퓨터활용능력 2급</li>
         </ul>
-        <h3>활동</h3>
-        <ul>
+        </div>
+        <div role="tabpanel" id="panel-act" aria-labelledby="tab-act" hidden>
+          <ul>
           <li><span class="d">2023 ~ 2026</span>기숙사 층장 (근무 스케줄 관리, 민원 대응)</li>
           <li><span class="d">2023, 2025</span>한국장학재단 사회리더 멘토링</li>
           <li><span class="d">2023.09</span>데이터 안심구역 서포터즈 (카드뉴스 제작)</li>
         </ul>
-        <h3>주로 쓰는 도구</h3>
-        <div class="tools">
+        </div>
+        <div role="tabpanel" id="panel-tool" aria-labelledby="tab-tool" hidden>
+          <div class="tools">
           <span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>React Native</span>
           <span>Firebase</span><span>PostgreSQL</span><span>MySQL</span><span>Git</span><span>Jira</span><span>Claude Code</span>
+        </div>
         </div>
       </div>
     </div>
@@ -387,6 +653,7 @@
 
 <section class="soft contact" id="contact">
   <div class="wrap">
+    <p class="eyebrow"><span class="n">05</span>CONTACT</p>
     <h2>함께 일할 기회를 기다립니다</h2>
     <p>불편을 찾고, 기준을 세우고, 끝까지 확인하는 사람이 필요하다면 연락 주세요.</p>
     <div class="links">
@@ -394,10 +661,324 @@
       <a href="https://github.com/eunbel22">GitHub</a>
       <a href="https://newchallenge26.tistory.com/">기획 기록 블로그</a>
     </div>
+    <div class="peekstage"><button class="actor" type="button" data-sec="contact" aria-label="수달에게 다음 이야기 듣기"><span class="say empty" aria-live="polite"></span><span class="pal-wrap"><img class="pal" src="img/otter/peek.webp" alt="" width="218" height="360"><span class="sign-text" aria-hidden="true"></span></span><span class="floor"></span></button></div>
   </div>
 </section>
 
 <footer>2026 김은별</footer>
 
+
+
+<script>
+/* 수달: 섹션에 도착하면 그 자리에서 동작하며 은별을 소개한다 (걷기, 스티커, 팻말, 빼꼼).
+   대사는 저절로 이어지고, 수달을 누르면 바로 다음으로 넘어간다 */
+(function () {
+  var STEPS = {
+    top: [{ pose: 'dash', act: 'enter' },
+          { pose: 'brake', hold: 600 },
+          { pose: 'wave', say: '안녕하세요! 저는 은별이를 닮은 수달이에요.' },
+          { pose: 'bow2', say: '지금부터 은별이가 어떤 사람인지 소개해 드릴게요.' },
+          { pose: 'pointdown', act: 'hop', say: '아래로 천천히 내려 보세요. 섹션마다 제가 기다리고 있을게요!' }],
+    ways: [{ pose: 'walk', act: 'walk:0' },
+           { pose: 'stickersheet', hold: 700 },
+           { pose: 'press', act: 'stick:0', say: '은별이는 만들고 싶은 것보다, 쓰는 사람의 불편을 먼저 봐요.' },
+           { pose: 'tiptoe', act: 'walk:1' },
+           { pose: 'press', act: 'stick:1', say: 'AI에게는 잘하는 일만 맡기고, 숫자와 기준은 직접 정해요.' },
+           { pose: 'tiptoe', act: 'walk:2' },
+           { pose: 'stamp', act: 'stick:2', say: '그리고 꼭 직접 확인한 뒤에 다음으로 넘어가요. 쾅!' },
+           { pose: 'check', act: 'wave:.way li', say: '카드 아래에는 실제로 해 본 예시를 적어 뒀어요.' },
+           { pose: 'clap', act: 'hop', say: '이 세 가지를 지키려고 늘 노력하고 있어요.' }],
+    story: [{ pose: 'umbrella', act: 'drop' },
+            { pose: 'land', hold: 450 },
+            { pose: 'phone', act: 'hop', say: '함께 일했던 회사에서 1년 뒤에 다시 연락을 주셨대요.' },
+            { pose: 'handbook', say: '처음 웹사이트를 맡았을 때, 회사가 직접 고칠 수 있게 유지보수 가이드를 남겨 뒀거든요.' },
+            { pose: 'box', act: 'carry', say: '다음 사람이 이어받기 쉽게 정리해 둔 게 도움이 됐나 봐요.' },
+            { pose: 'touched', act: 'wave:.story .k', say: '마무리 정리까지가 자기 일이라고 생각한대요.' }],
+    projects: [{ pose: 'hang', act: 'hangdrop' },
+               { pose: 'land', hold: 450 },
+               { pose: 'laptop', act: 'wave:.projects .card:not([hidden])', say: '은별이가 만들어 온 프로젝트 8개예요.' },
+               { pose: 'cardopen', act: 'wave:.open-btn', say: '카드를 누르면 자세한 이야기가 펼쳐져요.' },
+               { pose: 'point', act: 'wave:.chip', say: '옆의 버튼으로 AI, 서버, 프론트 쪽만 골라 볼 수 있어요.' },
+               { pose: 'tags', act: 'wave:.projects .tag', say: '색 태그는 은별이가 맡은 역할이에요!' }],
+    path: [{ pose: 'backpack', act: 'walkin' },
+           { pose: 'stairs', act: 'hop', say: '여기는 은별이가 한 칸씩 걸어온 길이에요.' },
+           { pose: 'scope', act: 'wave:.timeline li', say: '2024년 인턴부터 지금 교육과정까지 이어져 있어요.' },
+           { pose: 'map', act: 'tabs', say: '아래 탭을 누르면 상, 자격증, 활동을 볼 수 있어요.' },
+           { pose: 'main', say: '기숙사 층장을 하면서 사람들 사이의 일도 맡아 봤어요.' }],
+    contact: [{ pose: 'peek', act: 'in', say: '앗, 벌써 마지막이에요!' },
+              { pose: 'mailbox', act: 'wave:.contact .links a', say: '은별이와 함께 일하고 싶다면 메일 주세요!' },
+              { pose: 'bow2', say: '끝까지 봐 주셔서 감사합니다.' },
+              { pose: 'leave', act: 'hop', say: '또 만나요!' }]
+  };
+  /* 소개가 끝난 뒤 누르면 나오는 반응: 어느 섹션에서나 / 마지막 섹션에서만 */
+  var CUTE = [['shy', '헤헤, 부끄러워요.'], ['spin', '빙글빙글!'], ['startle', '앗, 깜짝이야!'], ['cookie', '냠냠, 간식 시간이에요.'],
+              ['laugh', '헤헤, 간지러워요!'], ['dizzy', '너무 돌았더니 어지러워요.'], ['listen', '네, 듣고 있어요!'], ['kick', '동동동!'],
+              ['sheepish', '앗, 저 또 부르셨어요?'], ['stretch', '으쌰, 기지개!'], ['thumb', '좋아요!'], ['vsign', '브이!'],
+              ['flag', '은별이 화이팅!'], ['hide', '너무 쳐다보시면 부끄러워요.']];
+  var END = [['jump', '와, 여기까지 봐 주셨네요!'], ['tilt', '더 궁금한 게 있으신가요?'], ['heart', '봐 주셔서 고마워요!'], ['bow2', '끝까지 봐 주셔서 감사해요.']];
+  /* 한동안 아무도 안 누르면 혼자 쉬는 모습 */
+  var IDLE = ['read', 'tea', 'type', 'yawn', 'float'];
+  /* 글씨를 얹을 빈 종이 자리 (그림 안에서의 왼쪽, 위, 폭, 높이 %) */
+  var BOX = { sign: [6.7, 2.8, 83, 31.6], scroll: [15, 45, 70, 33] };
+  var ACT_MS = { enter: 900, dash: 850, walk: 1350, walkin: 1100 };
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ASSET = function (p) { var q = 'img/otter/' + p + '.webp'; return (window.ASSETS || {})[q] || q; };
+  var used = {};
+  Object.keys(STEPS).forEach(function (k) { STEPS[k].forEach(function (x) { used[x.pose] = 1; }); });
+  CUTE.concat(END).forEach(function (x) { used[x[0]] = 1; }); IDLE.concat(['magnify', 'check', 'memo', 'scope']).forEach(function (p) { used[p] = 1; });
+  Object.keys(used).forEach(function (p) { new Image().src = ASSET(p); });
+
+  var actors = {}, st = {}, fast = false;  /* 한 번이라도 수달을 누르면 이후 말이 빨라진다 */
+  var walkway = document.getElementById('walkway');
+  var stickers = document.querySelectorAll('.sticker'), cards = document.querySelectorAll('.way');
+
+  function pose(a, name, html) {
+    var img = a.querySelector('.pal'), src = ASSET(name), box = BOX[name], t = a.querySelector('.sign-text');
+    a.classList.toggle('has-text', !!(box && html));
+    if (box && html) { t.innerHTML = '<span>' + html + '</span>'; t.style.left = box[0] + '%'; t.style.top = box[1] + '%'; t.style.width = box[2] + '%'; t.style.height = box[3] + '%'; }
+    if (img.getAttribute('src') === src) return;
+    img.setAttribute('src', src);
+    if (!still) { var w = img.parentNode; w.classList.remove('swap'); void w.offsetWidth; w.classList.add('swap'); }
+  }
+  function say(sec, text, hint, done) {
+    var a = actors[sec], el = a.querySelector('.say'), s = st[sec];
+    clearInterval(s.typer); s.typing = false;
+    if (!text) { el.classList.add('empty'); el.textContent = ''; if (done) done(); return; }
+    el.classList.remove('empty');
+    var fin = function () { a.classList.remove('talking'); if (hint) { var m = document.createElement('small'); m.textContent = hint; el.appendChild(m); } if (done) done(); };
+    if (still) { el.textContent = text; fin(); return; }
+    var i = 0; el.textContent = ''; a.classList.add('talking'); s.typing = true;
+    s.finish = function () { if (!s.typing) return; s.typing = false; clearInterval(s.typer); el.textContent = text; fin(); };
+    s.typer = setInterval(function () { el.textContent = text.slice(0, ++i); if (i >= text.length) s.finish(); }, fast ? 14 : 40);
+  }
+  /* 걷는 길 위에서 i번째 카드 앞에 설 자리 (좁은 화면에서는 걷지 않음) */
+  function spot(i) {
+    if (walkway.clientWidth < 700) return 0;
+    var r = cards[i].getBoundingClientRect(), w = walkway.getBoundingClientRect();
+    return r.left - w.left - 8;
+  }
+  function act(sec, name) {
+    var a = actors[sec];
+    if (!name) return 0;
+    if (name === 'in') { a.classList.add('in'); return 0; }
+    if (name === 'enter') { a.classList.add('dashing'); a.style.transform = 'none'; setTimeout(function () { a.classList.remove('dashing'); }, still ? 0 : ACT_MS.enter); return still ? 0 : ACT_MS.enter; }
+    if (name === 'walkin') {  /* 왼쪽에서 몇 걸음 걸어 들어옴 */
+      a.style.transition = 'none'; a.style.transform = still ? 'none' : 'translateX(-140px)'; a.classList.add('in'); void a.offsetWidth;
+      a.style.transition = 'transform 1.1s linear, opacity .3s'; a.style.transform = 'none'; a.classList.add('walking');
+      setTimeout(function () { a.classList.remove('walking'); }, still ? 0 : ACT_MS.walkin); return still ? 0 : ACT_MS.walkin;
+    }
+    if (name === 'drop' || name === 'hangdrop') {  /* 우산 타고 천천히 / 매달렸다가 툭 떨어지며 등장 */
+      var slow = name === 'drop', ms2 = slow ? 1200 : 480;
+      a.style.transition = 'none'; a.style.transform = still ? 'none' : 'translateY(' + (slow ? -260 : -170) + 'px)'; a.classList.add('in'); void a.offsetWidth;
+      a.style.transition = slow ? 'transform 1.2s cubic-bezier(.25,.6,.4,1), opacity .4s' : 'transform .48s cubic-bezier(.55,0,.85,.6), opacity .2s';
+      a.style.transform = 'none'; return still ? 0 : ms2;
+    }
+    if (name === 'dashin') {  /* 화면 왼쪽 밖에서 골뱅이 다리로 달려 들어옴 */
+      a.style.transition = 'none'; a.style.transform = still ? 'none' : 'translateX(-70vw)'; a.classList.add('in'); void a.offsetWidth;
+      a.style.transition = 'transform .85s cubic-bezier(.15,.8,.3,1), opacity .2s'; a.style.transform = 'translateX(0)'; a.classList.add('dashing');
+      setTimeout(function () { a.classList.remove('dashing'); }, still ? 0 : ACT_MS.dash); return still ? 0 : ACT_MS.dash;
+    }
+    if (still && name !== 'tabs') return 0;
+    if (name === 'hop' || name === 'carry') {  /* 폴짝 뛰기 / 상자를 들고 종종걸음 */
+      a.classList.remove(name); void a.offsetWidth; a.classList.add(name);
+      setTimeout(function () { a.classList.remove(name); }, name === 'hop' ? 700 : 1400); return name === 'hop' ? 500 : 1300;
+    }
+    if (name === 'tabs') {  /* 탭을 하나씩 눌러 보여 주고 처음 탭으로 돌아옴 */
+      st[sec].fx = st[sec].fx || [];
+      [1, 2, 3, 0].forEach(function (k, n) { st[sec].fx.push(setTimeout(function () { showTab(tabs[k]); }, still ? 0 : 750 * n)); });
+      return still ? 0 : 2200;
+    }
+    if (name.indexOf('wave:') === 0) {  /* 가리키는 것들이 차례로 콕콕 튀어 오름 */
+      var els = document.querySelectorAll(name.slice(5));
+      els.forEach(function (el, n) {
+        setTimeout(function () { el.classList.remove('poke'); void el.offsetWidth; el.classList.add('poke'); setTimeout(function () { el.classList.remove('poke'); }, 700); }, Math.min(n * 90, 1400));
+      });
+      return 0;
+    }
+    var m = name.split(':'), i = +m[1];
+    if (m[0] === 'walk' || m[0] === 'dash') {
+      var x = spot(i), from = st[sec].x || 0, fast = m[0] === 'dash', cls = fast ? 'dashing' : 'walking', ms = fast ? ACT_MS.dash : ACT_MS.walk;
+      a.classList.add('in'); a.classList.toggle('flip', x < from); if (sec === 'ways') a.classList.toggle('sayleft', i === 2 && x > 0);
+      if (Math.abs(x - from) < 4) return 0;
+      a.style.transition = fast ? 'transform .85s cubic-bezier(.15,.8,.3,1), opacity .2s' : '';
+      a.classList.add(cls); a.style.transform = 'translateX(' + x + 'px)'; st[sec].x = x;
+      setTimeout(function () { a.classList.remove(cls, 'flip'); }, still ? 0 : ms);
+      return still ? 0 : ms;
+    }
+    if (m[0] === 'stick') { stickers[i].classList.add('on'); return 0; }
+    return 0;
+  }
+  function run(sec, i) {
+    var s = st[sec], list = STEPS[sec], step = list[i];
+    clearTimeout(s.next); s.i = i;
+    pose(actors[sec], step.pose, step.text);
+    var wait = Math.max(act(sec, step.act), still ? 0 : (step.hold || 0)), last = i === list.length - 1;
+    say(sec, step.say, last ? '' : '', function () {
+      if (last) { s.done = true; idle(sec); return; }
+      var t = step.say ? Math.max(fast ? 650 : 1700, wait) : wait;
+      s.next = setTimeout(function () { run(sec, i + 1); }, t);
+    });
+  }
+  function idle(sec) {
+    var s = st[sec]; clearTimeout(s.idle);
+    s.idle = setTimeout(function () { if (!s.started) return; pose(actors[sec], IDLE[(s.idleN = (s.idleN || 0) + 1) % IDLE.length]); say(sec, ''); }, still ? 9000 : 8000);
+  }
+  function finishActs(sec) {
+    /* 건너뛸 때도 동작 결과(스티커, 위치)는 남긴다 */
+    var list = STEPS[sec], s = st[sec];
+    for (var j = 0; j <= s.i; j++) if (list[j].act && list[j].act.indexOf('stick') === 0) stickers[+list[j].act.split(':')[1]].classList.add('on');
+  }
+  document.querySelectorAll('.actor').forEach(function (a) {
+    var sec = a.dataset.sec; actors[sec] = a; st[sec] = { i: -1, next: 0, typer: 0, done: false, started: false, x: 0 };
+    a.addEventListener('click', function () {
+      var s = st[sec]; clearTimeout(s.idle);
+      if (!s.started) return;
+      fast = true;
+      if (s.typing) { s.finish(); return; }  /* 말하는 중이면 문장을 바로 다 보여 줌 */
+      if (!s.done) { finishActs(sec); run(sec, s.i + 1); return; }
+      /* 소개가 끝난 뒤 누르면 귀여운 반응. 인사와 감사 인사는 마지막(연락) 수달만 */
+      var list = sec === 'contact' ? CUTE.concat(END) : CUTE, e = list[(s.rep || 0) % list.length]; s.rep = (s.rep || 0) + 1;
+      pose(a, e[0]); say(sec, e[1]); idle(sec);
+    });
+  });
+  // 처음 자리: 첫 화면 수달은 왼쪽 밖에서 걸어 들어오고, 일하는 방식 수달은 첫 카드 앞 조금 왼쪽에서 출발
+  if (!still) actors.top.style.transform = 'translateX(-46vw)';
+  function placeWays() { var x = spot(0) - 220; if (walkway.clientWidth < 700) x = 0; actors.ways.style.transition = 'none'; actors.ways.style.transform = 'translateX(' + x + 'px)'; st.ways.x = x; void actors.ways.offsetWidth; actors.ways.style.transition = ''; }
+  placeWays();
+
+  function fire(entries, o) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting || e.intersectionRatio < o.thresholds[0] - 0.01) return;
+      var sec = e.target.dataset.otter, s = st[sec];
+      if (s.started) return;
+      s.started = true;
+      s.next = setTimeout(function () { run(sec, 0); }, still ? 0 : 300);
+    });
+  }
+  /* 다른 섹션으로 넘어가면 수달을 처음 상태로 되돌려, 다시 들어오면 처음부터 설명한다 */
+  function reset(sec) {
+    var a = actors[sec], s = st[sec], el = a.querySelector('.say');
+    if (!s.started) return;
+    clearTimeout(s.next); clearTimeout(s.idle); clearInterval(s.typer); (s.fx || []).forEach(clearTimeout); s.fx = []; showTab(tabs[0]);
+    s.typing = false; s.started = false; s.done = false; s.i = -1; s.rep = 0;
+    el.classList.add('empty'); el.textContent = '';
+    a.classList.remove('in', 'talking', 'walking', 'dashing', 'flip', 'sayleft', 'has-text', 'hop', 'carry');
+    a.style.transition = 'none'; a.style.transform = '';
+    if (sec === 'top' && !still) a.style.transform = 'translateX(-46vw)';
+    if (sec === 'ways') { stickers.forEach(function (x) { x.classList.remove('on'); }); placeWays(); }
+    var img = a.querySelector('.pal'), first = ASSET(STEPS[sec][0].pose); if (img.getAttribute('src') !== first) img.setAttribute('src', first);
+    void a.offsetWidth; a.style.transition = '';
+  }
+  var leave = new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (!e.isIntersecting) reset(e.target.dataset.leave); });
+  }, { threshold: 0, rootMargin: '-35% 0px -35% 0px' });  /* 섹션이 화면 가운데에서 벗어나면 (다른 섹션을 보고 있으면) */
+  var obs = new IntersectionObserver(function (en) { fire(en, obs); }, { threshold: 0.6, rootMargin: '0px 0px -30% 0px' });  /* 화면 아래쪽 30%에 걸친 것은 아직 시작하지 않음 */
+  /* 수달이 옆에서 들어오며 잘려 보여도 시작되도록, 수달이 서는 자리를 지켜본다.
+     연락 수달은 페이지 맨 아래라 화면 위쪽까지 못 올라오므로 제목을 지켜본다 */
+  var obsEnd = new IntersectionObserver(function (en) { fire(en, obsEnd); }, { threshold: 0.5 });
+  Object.keys(actors).forEach(function (k) {
+    var t = k === 'contact' ? document.querySelector('#contact .links') : actors[k].parentNode;
+    t.dataset.otter = k; (k === 'contact' ? obsEnd : obs).observe(t);
+    var box = actors[k].closest('section, header'); box.dataset.leave = k; leave.observe(box);
+  });
+
+  /* 프로젝트: 맡은 역할로 고르기. 카드는 제자리에서 미끄러지듯 다시 정렬된다 */
+  var chips = document.querySelectorAll('.chip'), pcards = document.querySelectorAll('.projects .card'), count = document.querySelector('.count');
+  var NAME = { all: '전체', pm: '기획', ai: 'AI', sv: '서버', fe: '프론트', iot: 'IoT, 로봇' }, REACT = ['magnify', 'check', 'memo', 'scope'], reactN = 0;
+  function has(c, role) { return role === 'all' || c.dataset.roles.split(' ').indexOf(role) >= 0; }
+  chips.forEach(function (ch) {
+    var n = 0; pcards.forEach(function (c) { if (has(c, ch.dataset.role)) n++; });
+    ch.querySelector('i').textContent = n;
+    ch.addEventListener('click', function () { pick(ch.dataset.role); });
+  });
+  /* 카드 배치가 바뀔 때 제자리에서 미끄러지듯 옮겨 가게 함 */
+  function flip(change) {
+    var before = new Map();
+    pcards.forEach(function (c) { if (!c.hidden) before.set(c, c.getBoundingClientRect()); });
+    change();
+    if (still || !Element.prototype.animate) return;
+    pcards.forEach(function (c) {
+      if (c.hidden) return;
+      var a = before.get(c), b = c.getBoundingClientRect();
+      if (!a) { c.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' }); return; }
+      var dx = a.left - b.left, dy = a.top - b.top;
+      if (dx || dy) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    });
+  }
+  function setOpen(c, on) {
+    var btn = c.querySelector('.open-btn');
+    c.classList.toggle('open', on); c.querySelector('.more').hidden = !on;
+    btn.setAttribute('aria-expanded', on); btn.textContent = on ? '접기' : '자세히 보기';
+  }
+  pcards.forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var open = c.classList.contains('open');
+      if (open && !e.target.closest('.open-btn')) return;  /* 펼친 카드는 버튼으로만 접음 (글 읽다가 닫히지 않게) */
+      flip(function () { pcards.forEach(function (x) { setOpen(x, false); }); if (!open) setOpen(c, true); });
+      if (!open) c.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    });
+  });
+  function pick(role) {
+    var n = 0;
+    flip(function () { pcards.forEach(function (c) { c.hidden = !has(c, role); if (!c.hidden) { n++; c.classList.add('shown'); } }); });
+    chips.forEach(function (ch) { var on = ch.dataset.role === role; ch.classList.toggle('on', on); ch.setAttribute('aria-pressed', on); });
+    count.innerHTML = '<b>' + n + '개</b> 보는 중' + (role === 'all' ? ' | 색 태그는 제가 맡은 역할입니다' : ' | ' + NAME[role] + ' 역할을 맡은 프로젝트');
+    /* 수달이 골라 준 결과를 짧게 알려 줌 */
+    var a = actors.projects, s = st.projects;
+    clearTimeout(s.next); clearTimeout(s.idle); s.started = true; s.done = true;
+    if (!a.classList.contains('in')) { a.style.transform = 'none'; a.classList.add('in'); }
+    pose(a, REACT[reactN++ % REACT.length]);
+    say('projects', role === 'all' ? '전체 ' + n + '개를 다 펼쳐 둘게요.' : NAME[role] + ' 쪽 프로젝트 ' + n + '개예요.');
+    idle('projects');
+  }
+
+  /* 걸어온 길: 수상 / 자격증 / 활동 / 도구 탭 */
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function showTab(t) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { showTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+      var n = tabs[(k + d + tabs.length) % tabs.length]; showTab(n); n.focus(); e.preventDefault();
+    });
+  });
+
+  /* 섹션에 들어서면 제목, 카드, 목록이 순서대로 떠오른다 */
+  if (!still && 'IntersectionObserver' in window) {
+    var rv = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('shown'); rv.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('section .eyebrow, section h2, .way, .story .quote, .story > div:last-child p, .filter, .count, .projects .card, .timeline li, .side, .contact p:not(.eyebrow), .contact .links')
+      .forEach(function (el) {
+        var sib = Array.prototype.filter.call(el.parentNode.children, function (x) { return x.classList.contains('reveal'); }).length;
+        el.classList.add('reveal');
+        el.style.transitionDelay = (el.classList.contains('card') ? sib % 2 : Math.min(sib, 5)) * 0.1 + 's';
+        rv.observe(el);
+      });
+  }
+
+  /* 메뉴: 지금 보고 있는 섹션 표시 + 위쪽 진행 막대 */
+  var links = document.querySelectorAll('nav ul a'), bar = document.querySelector('nav .bar');
+  var navObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { var on = l.getAttribute('href') === '#' + e.target.id; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('header[id], section[id]').forEach(function (sec) { navObs.observe(sec); });
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; ticking = false;
+      if (h > 0 && scrollY >= h - 4) links.forEach(function (l) { var on = l.getAttribute('href') === '#contact'; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
