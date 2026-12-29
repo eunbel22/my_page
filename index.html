@@ -1,504 +1,403 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="ko"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>김은별 | Engineering to AI Product</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-surface": "#1a1c1f",
-                        "outline": "#737780",
-                        "tertiary": "#383a3a",
-                        "on-error-container": "#93000a",
-                        "on-primary": "#ffffff",
-                        "on-primary-container": "#a2c6fd",
-                        "tertiary-fixed-dim": "#c6c6c7",
-                        "on-error": "#ffffff",
-                        "on-tertiary": "#ffffff",
-                        "primary": "#0e3b69",
-                        "tertiary-fixed": "#e2e2e2",
-                        "on-background": "#1a1c1f",
-                        "on-tertiary-fixed": "#1a1c1c",
-                        "inverse-on-surface": "#f1f0f5",
-                        "outline-variant": "#c3c6d0",
-                        "error-container": "#ffdad6",
-                        "on-primary-fixed": "#001c3a",
-                        "error": "#ba1a1a",
-                        "surface-container-high": "#e8e8ec",
-                        "primary-fixed-dim": "#a5c8ff",
-                        "primary-container": "#2c5282",
-                        "secondary-fixed-dim": "#5adace",
-                        "inverse-primary": "#a5c8ff",
-                        "surface-container-low": "#f4f3f8",
-                        "surface-dim": "#dad9de",
-                        "on-tertiary-container": "#c3c4c4",
-                        "on-secondary": "#ffffff",
-                        "secondary-fixed": "#79f7ea",
-                        "inverse-surface": "#2f3034",
-                        "tertiary-container": "#4f5151",
-                        "secondary": "#006a63",
-                        "surface": "#f9f9fd",
-                        "on-secondary-container": "#007169",
-                        "surface-container-highest": "#e2e2e7",
-                        "surface-bright": "#f9f9fd",
-                        "background": "#f9f9fd",
-                        "surface-tint": "#3b6090",
-                        "on-primary-fixed-variant": "#204877",
-                        "surface-variant": "#e2e2e7",
-                        "secondary-container": "#79f7ea",
-                        "surface-container-lowest": "#ffffff",
-                        "primary-fixed": "#d4e3ff",
-                        "on-secondary-fixed": "#00201d",
-                        "on-secondary-fixed-variant": "#00504a",
-                        "on-surface-variant": "#43474f",
-                        "on-tertiary-fixed-variant": "#454747",
-                        "surface-container": "#eeedf2"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "stack-md": "24px",
-                        "stack-sm": "12px",
-                        "section-gap": "120px",
-                        "gutter": "32px",
-                        "container-padding": "24px",
-                        "base": "8px"
-                    },
-                    "fontFamily": {
-                        "body-lg": ["Inter"],
-                        "display-lg-mobile": ["Plus Jakarta Sans"],
-                        "headline-md": ["Plus Jakarta Sans"],
-                        "headline-sm": ["Plus Jakarta Sans"],
-                        "body-md": ["Inter"],
-                        "label-caps": ["Inter"],
-                        "display-lg": ["Plus Jakarta Sans"]
-                    },
-                    "fontSize": {
-                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
-                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
-                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
-                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .bg-pattern {
-            background-image: radial-gradient(circle, #0e3b69 1px, transparent 1px);
-            background-size: 28px 28px;
-            opacity: 0.05;
-        }
-        .timeline-line::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background-color: #0e3b69;
-        }
-        .avatar-fallback {
-            background: linear-gradient(135deg, #0e3b69, #006a63);
-        }
-        .thumb-fallback {
-            display:flex; align-items:center; justify-content:center; font-size:48px;
-        }
-        .dots {
-            background-image: radial-gradient(circle, rgba(14,59,105,0.09) 1.6px, transparent 1.6px);
-            background-size: 26px 26px;
-        }
-    </style>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김은별 | 불편에서 시작하고, 판단은 직접 합니다</title>
+<meta property="og:title" content="김은별 | 불편에서 시작하고, 판단은 직접 합니다">
+<meta property="og:description" content="사람들이 실제로 겪는 불편에서 문제를 찾고, AI에게 맡길 일과 제가 정하고 확인할 일을 나눠 끝까지 만드는 김은별입니다.">
+<meta name="description" content="사람들이 실제로 겪는 불편에서 문제를 찾고, AI에게 맡길 일과 제가 정하고 확인할 일을 나눠 끝까지 만드는 김은별입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 색 규칙: 강조색 = 핵심 단어와 숫자만 / 검정 = 본문 / 회색 = 보조 정보 */
+  :root {
+    --ink: #111827; --body: #1f2937; --sub: #6b7280; --line: #e5e7eb;
+    --bg: #ffffff; --soft: #f5f6f8; --ac: #1d4ed8; --ac-soft: #e8efff;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif; color: var(--body); background: var(--bg);
+         line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .k { color: var(--ac); font-weight: 700; }
 
+  /* 상단 메뉴 */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .name { font-weight: 800; color: var(--ink); text-decoration: none; }
+  nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; }
+  nav ul a { text-decoration: none; color: var(--sub); }
+  nav ul a:hover { color: var(--ink); }
+
+  /* 첫 화면 */
+  .hero { padding: 120px 0 96px; }
+  .hero .hello { color: var(--sub); font-size: 18px; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.25; color: var(--ink); font-weight: 800; letter-spacing: -0.02em; }
+  .hero h1 .k { font-weight: 800; }
+  .hero p.lead { margin-top: 28px; font-size: clamp(17px, 2vw, 20px); max-width: 720px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .facts span { background: var(--soft); border-radius: 999px; padding: 8px 18px; font-size: 15px; }
+  .facts b { color: var(--ac); }
+
+  section { padding: 96px 0; }
+  section.soft { background: var(--soft); }
+  .eyebrow { font-size: 14px; font-weight: 700; color: var(--sub); letter-spacing: .08em; }
+  h2 { font-size: clamp(28px, 3.6vw, 38px); color: var(--ink); line-height: 1.35; margin: 10px 0 48px; letter-spacing: -0.01em; }
+
+  /* 일하는 방식 */
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .way { background: #fff; border-radius: 16px; padding: 32px 28px; }
+  .way .no { font-size: 14px; font-weight: 800; color: var(--sub); }
+  .way h3 { font-size: 22px; color: var(--ink); margin: 8px 0 14px; line-height: 1.4; }
+  .way p { font-size: 15.5px; }
+  .way ul { list-style: none; margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .way li { font-size: 14.5px; padding: 6px 0 6px 14px; position: relative; }
+  .way li::before { content: ""; position: absolute; left: 0; top: 15px; width: 5px; height: 5px; background: var(--sub); border-radius: 1px; }
+  .way li .p { color: var(--sub); }
+
+  /* 이야기 */
+  .story { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+  .story .quote { font-size: clamp(24px, 3vw, 30px); font-weight: 800; color: var(--ink); line-height: 1.45; }
+  .story p + p { margin-top: 16px; }
+  .story p { font-size: 17px; }
+
+  /* 프로젝트 */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .card .shot { height: 220px; background: var(--soft); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; }
+  .card .shot img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; }
+  .card .shot.text { flex-direction: column; align-items: stretch; padding: 22px 28px; gap: 8px; }
+  .card .shot.text div { background: #fff; border-radius: 8px; padding: 8px 14px; font-size: 14px; display: flex; justify-content: space-between; }
+  .card .shot.text div.me { background: var(--ac-soft); font-weight: 700; }
+  .card .shot.text div span { color: var(--sub); font-weight: 400; }
+  .card .body { padding: 26px 28px 28px; display: flex; flex-direction: column; flex: 1; }
+  .card .when { font-size: 14px; color: var(--sub); }
+  .card h3 { font-size: 21px; color: var(--ink); margin: 4px 0 8px; line-height: 1.4; }
+  .card .one { font-size: 15.5px; }
+  .card .role { margin-top: 14px; font-size: 14px; background: var(--soft); border-radius: 8px; padding: 8px 12px; }
+  .card .role b { color: var(--ac); }
+  .card ul { list-style: none; margin-top: 14px; }
+  .card li { font-size: 15px; padding: 5px 0 5px 14px; position: relative; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 15px; width: 5px; height: 5px; background: var(--sub); border-radius: 1px; }
+  .card .result { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+  .card .result::before { content: "결과"; display: block; font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 2px; }
+  .card .link { margin-top: 10px; font-size: 13.5px; color: var(--sub); }
+
+  /* 걸어온 길 */
+  .path { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; }
+  .timeline { list-style: none; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 26px 26px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--sub); }
+  .timeline li.big::before { border-color: var(--ink); background: var(--ink); }
+  .timeline .d { font-size: 14px; color: var(--sub); }
+  .timeline .t { font-weight: 700; color: var(--ink); }
+  .timeline .s { font-size: 15px; }
+  .side h3 { font-size: 18px; color: var(--ink); margin-bottom: 12px; }
+  .side ul { list-style: none; margin-bottom: 36px; }
+  .side li { font-size: 15px; padding: 7px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; }
+  .side li .d { color: var(--sub); min-width: 64px; font-size: 14px; padding-top: 1px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools span { font-size: 14px; background: var(--soft); border-radius: 6px; padding: 4px 10px; }
+
+  /* 연락 */
+  .contact { text-align: center; padding: 110px 0; }
+  .contact h2 { margin-bottom: 18px; }
+  .contact p { font-size: 17px; }
+  .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .contact .links a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 12px 24px; font-weight: 600; color: var(--ink); }
+  .contact .links a.main { background: var(--ink); color: #fff; border-color: var(--ink); }
+  footer { text-align: center; font-size: 13px; color: var(--sub); padding: 0 0 40px; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .hero { padding: 80px 0 64px; }
+    section { padding: 72px 0; }
+    .ways, .projects, .story, .path { grid-template-columns: 1fr; }
+    .story, .path { gap: 32px; }
+  }
+</style>
 </head>
-<body class="bg-surface text-on-surface font-body-md overflow-x-hidden dots">
-<!-- 배경 점무늬는 body와 각 섹션에 dots 클래스로 직접 적용됩니다 (불투명 섹션 배경에 가려지지 않도록) -->
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md shadow-sm">
-<div class="flex justify-between items-center max-w-7xl mx-auto px-gutter py-4">
-<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim flex items-center gap-3">
-김은별
-<a class="hidden sm:inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md font-normal" href="mailto:eunbel0113@naver.com" title="이메일 보내기">
-<span class="material-symbols-outlined" style="font-size:18px;">mail</span>
-eunbel0113@naver.com
-</a>
-</span>
-<div class="hidden md:flex gap-gutter items-center">
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#evolution">Evolution</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#about">About</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#resume">Resume</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#projects">Projects</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-body-md text-body-md" href="#honors">Honors</a>
-<a class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-caps text-label-caps hover:bg-primary-container transition-all" href="#contact">Contact</a>
-</div>
-<button class="md:hidden text-primary">
-<span class="material-symbols-outlined">menu</span>
-</button>
-</div>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">김은별</a>
+    <ul>
+      <li><a href="#ways">일하는 방식</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#path">걸어온 길</a></li>
+      <li><a href="#contact">연락</a></li>
+    </ul>
+  </div>
 </nav>
-<main>
-<!-- Hero Section -->
-<section class="pt-40 pb-section-gap px-container-padding max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16" id="hero">
-<div class="flex-1 space-y-stack-md text-center md:text-left">
-<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary">
-                    Engineering → <br/><span class="text-secondary">AI Product</span>
-</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                    기술 구현 경험을 바탕으로, 문제를 정의하고 방향을 설계하는 제품적 사고로 확장하고 있습니다.
-                </p>
-<div class="flex flex-wrap gap-4 justify-center md:justify-start pt-8">
-<a class="bg-primary text-on-primary px-8 py-4 rounded-full font-headline-sm text-headline-sm hover:scale-105 transition-transform shadow-lg" href="#resume">경력 정리 보기</a>
-<a class="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-full font-headline-sm text-headline-sm hover:scale-105 transition-transform shadow-md" href="#contact">연락하기</a>
-</div>
-</div>
-<div class="flex-1 flex justify-center">
-<div class="relative w-80 h-80 md:w-[450px] md:h-[450px]">
-<div class="absolute inset-0 bg-secondary-fixed/20 rounded-full blur-3xl"></div>
-<!-- 프로필 사진 준비되면 이 div를 <img> 태그로 교체하세요 -->
-<div class="relative z-10 w-full h-full rounded-3xl shadow-xl border-4 border-white avatar-fallback flex items-center justify-center">
-<span class="text-white font-display-lg text-display-lg" style="font-size:96px;">EB</span>
-</div>
-<!-- SVG Geometric Decor -->
-<div class="absolute -top-10 -right-10 opacity-20">
-<svg class="text-primary" fill="none" height="120" viewbox="0 0 100 100" width="120">
-<circle cx="20" cy="20" fill="currentColor" r="2"></circle>
-<circle cx="50" cy="20" fill="currentColor" r="2"></circle>
-<circle cx="80" cy="20" fill="currentColor" r="2"></circle>
-<path d="M20 20 L50 20 L50 50 L80 50" stroke="currentColor" stroke-width="0.5"></path>
-</svg>
-</div>
-</div>
-</div>
-</section>
-<!-- Skill Evolution -->
-<section class="py-section-gap bg-surface-container-low dots" id="evolution">
-<div class="max-w-7xl mx-auto px-container-padding">
-<div class="text-center mb-16">
-<h2 class="font-headline-md text-headline-md text-primary mb-4">왜 전환하는가?</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto">
-                        엔지니어로서 직접 만들고 배포하며 기술이 문제를 어떻게 해결하는지 배웠다면, <br class="hidden md:block"/> 이제는 어떤 문제를 풀어야 하는지 정의하고자 합니다.
-                    </p>
-</div>
-<div class="grid md:grid-cols-2 gap-8">
-<!-- Tech Focus -->
-<div class="bg-white p-8 rounded-xl shadow-sm border border-outline-variant/30">
-<div class="flex items-center gap-4 mb-6">
-<span class="material-symbols-outlined text-primary text-4xl">terminal</span>
-<h3 class="font-headline-sm text-headline-sm text-primary">Technical Implementation</h3>
-</div>
-<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> 벡터 기반 NLP 챗봇 개발 (Porty)</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> IoT 센서–클라우드 모니터링 시스템 구축</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> 웹사이트 기획부터 배포까지 단독 수행</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> 산학 프로젝트에서 실험·모델링·해석 다수 경험</li>
-</ul>
-<div class="mt-8 bg-surface-container h-2 rounded-full overflow-hidden">
-<div class="bg-primary h-full w-[85%] transition-all duration-1000"></div>
-</div>
-<p class="mt-2 text-right font-label-caps text-label-caps text-outline">탄탄한 실행력</p>
-</div>
-<!-- PM Focus -->
-<div class="bg-white p-8 rounded-xl shadow-sm border border-secondary-container/30">
-<div class="flex items-center gap-4 mb-6">
-<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">insights</span>
-<h3 class="font-headline-sm text-headline-sm text-secondary">Product Thinking</h3>
-</div>
-<ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> LLM · RAG · AI Agent PM 트랙 학습 중</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> 문제 정의와 방향 설계로 시야 확장</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> 사용자 관점의 요구사항 분석 연습</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> 기술과 비즈니스를 잇는 커뮤니케이션</li>
-<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> 작은 규모라도 실사용자에게 배포하고 지표로 결과를 추적하는 프로젝트 준비 중</li>
-</ul>
-<div class="mt-8 bg-surface-container h-2 rounded-full overflow-hidden">
-<div class="bg-secondary h-full w-[55%] transition-all duration-1000"></div>
-</div>
-<p class="mt-2 text-right font-label-caps text-label-caps text-outline">성장 중</p>
-</div>
-</div>
-</div>
-</section>
-<!-- About & Skill Tags -->
-<section class="py-section-gap max-w-7xl mx-auto px-container-padding" id="about">
-<div class="flex flex-col lg:flex-row gap-16">
-<div class="lg:w-1/3">
-<h2 class="font-headline-md text-headline-md text-primary mb-6">About Me</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-                        벡터 기반 챗봇부터 IoT 모니터링 시스템까지 직접 만들고 배포해왔습니다. 2026년 8월 졸업을 앞두고, AI 프로덕트 매니저 트랙을 준비하며 기술 구현 경험을 문제 정의와 방향 설계로 확장하는 중입니다.
-                    </p>
-</div>
-<div class="lg:w-2/3 grid gap-stack-md">
-<div>
-<h4 class="font-label-caps text-label-caps text-primary mb-4 uppercase tracking-widest">Engineering Stack</h4>
-<div class="flex flex-wrap gap-2">
-<span class="bg-surface-container-high text-primary px-4 py-1 rounded-full font-label-caps text-label-caps">Python</span>
-<span class="bg-surface-container-high text-primary px-4 py-1 rounded-full font-label-caps text-label-caps">Unity / C#</span>
-<span class="bg-surface-container-high text-primary px-4 py-1 rounded-full font-label-caps text-label-caps">AWS</span>
-<span class="bg-surface-container-high text-primary px-4 py-1 rounded-full font-label-caps text-label-caps">ROS2</span>
-<span class="bg-surface-container-high text-primary px-4 py-1 rounded-full font-label-caps text-label-caps">Raspberry Pi</span>
-</div>
-</div>
-<div>
-<h4 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-widest">Certifications &amp; Learning</h4>
-<div class="flex flex-wrap gap-2">
-<span class="bg-secondary-container text-secondary px-4 py-1 rounded-full font-label-caps text-label-caps">SQLD</span>
-<span class="bg-secondary-container text-secondary px-4 py-1 rounded-full font-label-caps text-label-caps">정보처리기사</span>
-<span class="bg-secondary-container text-secondary px-4 py-1 rounded-full font-label-caps text-label-caps">컴퓨터활용능력 2급</span>
-<span class="bg-secondary-container text-secondary px-4 py-1 rounded-full font-label-caps text-label-caps">LLM · RAG 학습 중</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Resume / Timeline -->
-<section class="py-section-gap bg-surface-container dots" id="resume">
-<div class="max-w-7xl mx-auto px-container-padding">
-<h2 class="font-headline-md text-headline-md text-primary mb-12 text-center">Career Timeline</h2>
-<div class="relative space-y-12 timeline-line pl-12 max-w-4xl mx-auto">
-<!-- Item 1 -->
-<div class="relative">
-<div class="absolute -left-[54px] top-1 w-4 h-4 rounded-full bg-secondary border-4 border-white shadow-sm"></div>
-<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-sm text-headline-sm text-primary">AI 프로덕트 매니저 트랙 준비</h3>
-<span class="font-label-caps text-label-caps text-outline">2026.07 - Present</span>
-</div>
-<p class="font-body-md text-body-md font-bold text-secondary mb-4">멀티캠퍼스 AI.M</p>
-<p class="font-body-md text-body-md text-on-surface-variant">LLM · RAG · AI Agent, AI PM 워크플로우 학습 진행 중.</p>
-</div>
-</div>
-<!-- Item 2 -->
-<div class="relative">
-<div class="absolute -left-[54px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm"></div>
-<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-sm text-headline-sm text-primary">학부연구생</h3>
-<span class="font-label-caps text-label-caps text-outline">2026.01 - 2026.07</span>
-</div>
-<p class="font-body-md text-body-md font-bold text-secondary mb-4">케이에스텍(KSTECH)</p>
-<p class="font-body-md text-body-md text-on-surface-variant">여러 산학 프로젝트에서 자료조사, 실험, 모델 개발, 구조해석 등 다양한 역할 수행.</p>
-</div>
-</div>
-<!-- Item 3 -->
-<div class="relative">
-<div class="absolute -left-[54px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm"></div>
-<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-sm text-headline-sm text-primary">웹사이트 제작 · 배포 인턴십</h3>
-<span class="font-label-caps text-label-caps text-outline">2024.09 - 2024.12</span>
-</div>
-<p class="font-body-md text-body-md font-bold text-secondary mb-4">기업 인턴십</p>
-<p class="font-body-md text-body-md text-on-surface-variant">요구사항 분석부터 설계·개발·Netlify 배포까지 단독 담당.</p>
-</div>
-</div>
-<!-- Item 4 -->
-<div class="relative">
-<div class="absolute -left-[54px] top-1 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm"></div>
-<div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-<div class="flex justify-between items-start mb-2">
-<h3 class="font-headline-sm text-headline-sm text-primary">학사과정 졸업 예정</h3>
-<span class="font-label-caps text-label-caps text-outline">2026.08</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant">졸업 후 AI 프로덕트 매니저로 커리어를 시작할 준비를 하고 있습니다.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Projects Section -->
-<section class="py-section-gap max-w-7xl mx-auto px-container-padding" id="projects">
-<h2 class="font-headline-md text-headline-md text-primary mb-12 text-center">Selected Projects</h2>
-<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Card 1 -->
-<div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-outline-variant/30">
-<div class="h-48 overflow-hidden relative thumb-fallback" style="background:linear-gradient(135deg,#ccfbf1,#a7f3d0);">
-<span>🤖</span>
-<span class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-caps text-label-caps">Team Project</span>
-</div>
-<div class="p-6 space-y-4">
-<h3 class="font-headline-sm text-headline-sm text-primary">AI 챗봇 "Porty"</h3>
-<div>
-<p class="font-label-caps text-label-caps text-outline uppercase mb-1">기술적으로 한 일</p>
-<p class="font-body-md text-body-md text-on-surface-variant">학습 모델 구축, 대화 프롬프트 설계, Kakao Safeguard 연동으로 부적절한 입력 필터링.</p>
-</div>
-<div>
-<p class="font-label-caps text-label-caps text-secondary uppercase mb-1">제품적으로 배운 점</p>
-<p class="font-body-md text-body-md text-on-surface-variant">사용자 안전과 신뢰를 설계 단계부터 반영하는 법을 체감.</p>
-</div>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-outline-variant/30">
-<div class="h-48 overflow-hidden relative thumb-fallback" style="background:linear-gradient(135deg,#dbeafe,#c7d2fe);">
-<span>🌫️</span>
-<span class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 rounded-full font-label-caps text-label-caps">Team Project</span>
-</div>
-<div class="p-6 space-y-4">
-<h3 class="font-headline-sm text-headline-sm text-primary">IoT 쿨링포그 모니터링</h3>
-<div>
-<p class="font-label-caps text-label-caps text-outline uppercase mb-1">기술적으로 한 일</p>
-<p class="font-body-md text-body-md text-on-surface-variant">센서 데이터 실시간 수집·시각화, 하드웨어–클라우드–웹 통신 구조 설계, 카메라 피드 연동 및 원격 제어 구현.</p>
-</div>
-<div>
-<p class="font-label-caps text-label-caps text-secondary uppercase mb-1">제품적으로 배운 점</p>
-<p class="font-body-md text-body-md text-on-surface-variant">실시간 데이터를 사용자가 이해할 수 있는 형태로 전달하는 법.</p>
-</div>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-outline-variant/30">
-<div class="h-48 overflow-hidden relative thumb-fallback" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
-<span>🎮</span>
-<span class="absolute top-4 right-4 bg-secondary text-on-secondary px-3 py-1 rounded-full font-label-caps text-label-caps">Individual</span>
-</div>
-<div class="p-6 space-y-4">
-<h3 class="font-headline-sm text-headline-sm text-primary">노가다 팜 키친</h3>
-<div>
-<p class="font-label-caps text-label-caps text-outline uppercase mb-1">기술적으로 한 일</p>
-<p class="font-body-md text-body-md text-on-surface-variant">Unity/C# 기반 모바일 시뮬레이션 게임, 기획부터 구현까지 단독 진행.</p>
-</div>
-<div>
-<p class="font-label-caps text-label-caps text-secondary uppercase mb-1">제품적으로 배운 점</p>
-<p class="font-body-md text-body-md text-on-surface-variant">사용자 재미 곡선과 리텐션을 설계하는 법.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="text-center mt-12">
-<a class="font-headline-sm text-headline-sm text-primary underline hover:text-secondary transition-colors" href="career.html">케이에스텍 연구 활동 등 전체 경력 자세히 보기 →</a>
-</div>
-</section>
-<!-- Honors & Activities -->
-<section class="py-section-gap bg-surface-container-highest dots" id="honors">
-<div class="max-w-7xl mx-auto px-container-padding">
-<div class="grid md:grid-cols-2 gap-16">
-<div>
-<h2 class="font-headline-md text-headline-md text-primary mb-8">Honors</h2>
-<ul class="space-y-6">
-<li class="flex items-start gap-4">
-<span class="material-symbols-outlined text-outline">schedule</span>
-<div>
-<h4 class="font-headline-sm text-headline-sm text-on-surface-variant">공모전 수상 내역 확인 중</h4>
-<p class="font-body-md text-body-md text-on-surface-variant">확인 후 업데이트 예정입니다.</p>
-</div>
-</li>
-</ul>
-</div>
-<div>
-<h2 class="font-headline-md text-headline-md text-primary mb-8">Activities</h2>
-<ul class="space-y-6">
-<li class="flex items-start gap-4">
-<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">groups</span>
-<div>
-<h4 class="font-headline-sm text-headline-sm text-on-surface">기숙사 층장</h4>
-<p class="font-body-md text-body-md text-on-surface-variant">2023.03 - 현재 (3년)</p>
-</div>
-</li>
-<li class="flex items-start gap-4">
-<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
-<div>
-<h4 class="font-headline-sm text-headline-sm text-on-surface">사회리더 멘토링</h4>
-<p class="font-body-md text-body-md text-on-surface-variant">한국장학재단 · 2023, 2025</p>
-</div>
-</li>
-<li class="flex items-start gap-4">
-<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">campaign</span>
-<div>
-<h4 class="font-headline-sm text-headline-sm text-on-surface">데이터 안심구역 서포터즈</h4>
-<p class="font-body-md text-body-md text-on-surface-variant">2023.09 - 12</p>
-</div>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-<!-- Contact Section -->
-<section class="py-section-gap max-w-7xl mx-auto px-container-padding" id="contact">
-<div class="bg-white rounded-3xl p-12 shadow-xl border border-outline-variant/30 flex flex-col md:flex-row gap-12">
-<div class="flex-1">
-<h2 class="font-display-lg-mobile text-display-lg-mobile text-primary mb-6">Let's Connect</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
-                        기술과 제품을 함께 고민할 수 있는 자리를 찾고 있습니다. <br/>편하게 연락 주세요.
-                    </p>
-<div class="flex gap-4">
-<a class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="mailto:eunbel0113@naver.com" title="이메일">
-<span class="material-symbols-outlined">mail</span>
-</a>
-<a class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="career.html" title="경력 정리">
-<span class="material-symbols-outlined">description</span>
-</a>
-</div>
-</div>
-<div class="flex-1">
-<form class="space-y-4" onsubmit="event.preventDefault(); window.location.href='mailto:eunbel0113@naver.com?subject=' + encodeURIComponent((this.name.value||'포트폴리오') + '님의 메시지') + '&body=' + encodeURIComponent(this.message.value + '\n\n회신 이메일: ' + this.email.value);">
-<div class="space-y-1">
-<label class="font-label-caps text-label-caps text-outline">Name</label>
-<input class="w-full bg-surface border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 transition-colors" name="name" placeholder="성함을 입력해주세요" type="text"/>
-</div>
-<div class="space-y-1">
-<label class="font-label-caps text-label-caps text-outline">Email</label>
-<input class="w-full bg-surface border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 transition-colors" name="email" placeholder="연락받으실 메일 주소" type="email"/>
-</div>
-<div class="space-y-1">
-<label class="font-label-caps text-label-caps text-outline">Message</label>
-<textarea class="w-full bg-surface border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 rounded-t-lg px-4 py-3 transition-colors" name="message" placeholder="메시지를 입력해주세요" rows="4"></textarea>
-</div>
-<button class="w-full bg-primary text-on-primary py-4 rounded-full font-headline-sm text-headline-sm hover:bg-primary-container transition-colors mt-4" type="submit">Send Message</button>
-</form>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="bg-surface dark:bg-surface-dim w-full py-section-gap border-t border-outline-variant/10">
-<div class="flex flex-col items-center justify-center gap-stack-md px-container-padding max-w-7xl mx-auto">
-<span class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline-variant uppercase tracking-widest">© 2026 김은별. 2026.07.22 부터 기록합니다.</span>
-<div class="flex gap-6">
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors font-body-md text-body-md opacity-80 hover:opacity-100" href="mailto:eunbel0113@naver.com">Email</a>
-<a class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors font-body-md text-body-md opacity-80 hover:opacity-100" href="career.html">경력 정리</a>
-</div>
-</div>
-</footer>
-<script>
-        // Smooth reveal on scroll for progress bars
-        const observerOptions = {
-            threshold: 0.5
-        };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const bars = entry.target.querySelectorAll('.transition-all');
-                    bars.forEach(bar => {
-                        const width = bar.style.width;
-                        bar.style.width = '0%';
-                        setTimeout(() => {
-                            bar.style.width = width;
-                        }, 100);
-                    });
-                }
-            });
-        }, observerOptions);
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hello">안녕하세요, 김은별입니다.</p>
+    <h1><span class="k">불편</span>에서 시작하고,<br><span class="k">판단</span>은 직접 합니다.</h1>
+    <p class="lead">사람들이 실제로 겪는 불편에서 문제를 찾고, AI에게 맡길 일과 제가 정하고 확인할 일을 나눠 끝까지 만듭니다.
+      서버, 화면, 기획을 가리지 않고 필요한 일을 맡아 왔습니다.</p>
+    <div class="facts">
+      <span>실무 경력 <b>10개월</b></span>
+      <span>프로젝트 <b>8개</b></span>
+      <span>수상 <b>7건</b></span>
+      <span>학술대회 포스터 논문 <b>3편</b></span>
+    </div>
+  </div>
+</header>
 
-        const evolutionSection = document.querySelector('#evolution');
-        if (evolutionSection) observer.observe(evolutionSection);
-    </script>
-    <script src="retro-widget.js"></script>
-</body></html>
+<section class="soft" id="ways">
+  <div class="wrap">
+    <p class="eyebrow">HOW I WORK</p>
+    <h2>제가 일하는 방식은 세 가지입니다</h2>
+    <div class="ways">
+      <div class="way">
+        <p class="no">01</p>
+        <h3>사람의 <span class="k">불편</span>에서 시작합니다</h3>
+        <p>만들고 싶은 것보다, 쓰는 사람이 실제로 불편해하는 것을 먼저 확인합니다.</p>
+        <ul>
+          <li>설문 <span class="k">32명</span>, 인터뷰 3명으로 옷 사이즈 실패 문제 확인 <span class="p">(재볼.LAB)</span></li>
+          <li>설문 50명에서 가장 큰 불편이 <span class="k">공 수거</span>임을 확인 <span class="p">(Kirby)</span></li>
+          <li>테스터 제보를 받아 원인을 <span class="k">직접 분석</span>하고 웹, 앱에 반영 <span class="p">(오디)</span></li>
+        </ul>
+      </div>
+      <div class="way">
+        <p class="no">02</p>
+        <h3>AI에게 맡길 일과 <span class="k">제가 정할 일</span>을 나눕니다</h3>
+        <p>AI는 잘하는 일만 맡기고, 틀리면 안 되는 숫자와 기준은 규칙과 서버가 정하게 설계합니다.</p>
+        <ul>
+          <li>후보와 순서는 <span class="k">계산</span>이 정하고, AI는 추천 이유 문장만 <span class="p">(오디)</span></li>
+          <li>"<span class="k">AI는 숫자를 만들지 않는다</span>" 원칙을 직접 정함 <span class="p">(재볼.LAB)</span></li>
+          <li>금액, 날짜, 카테고리는 서버가 계산 <span class="p">(AI 다이어리)</span></li>
+        </ul>
+      </div>
+      <div class="way">
+        <p class="no">03</p>
+        <h3>직접 <span class="k">확인</span>하고 끝까지 갑니다</h3>
+        <p>"잘 될 것 같다"가 아니라, 같은 기준으로 비교하고 직접 써 본 뒤에 다음으로 넘어갑니다.</p>
+        <ul>
+          <li>같은 데이터로 비교해 일치율 <span class="k">87.1%</span> 확인 후 전환 <span class="p">(케이에스텍)</span></li>
+          <li>고정 평가 세트로 정확도 <span class="k">30%에서 73%로</span> <span class="p">(Porty)</span></li>
+          <li>직접 테스트로 문제를 찾고, 고친 결과를 다시 확인 <span class="p">(AI 다이어리)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <p class="quote">한 번 함께 일한 회사가<br><span class="k">1년 뒤 다시</span> 연락을 주었습니다.</p>
+    <div>
+      <p>대학 시절 교수님 추천으로 케이에스텍의 회사 웹사이트를 맡아, 디자인부터 배포까지 혼자 만들었습니다.
+        일을 마칠 때는 회사가 직접 고칠 수 있도록 <span class="k">유지보수 가이드</span>를 만들어 전달했습니다.</p>
+      <p>1년 뒤 회사에서 다시 연락이 와 연구보조원으로 일하게 되었고, 오래된 불량 판정 프로그램을 Python으로 옮기면서
+        장비와의 연결 방식은 <span class="k">그대로</span> 두어 현장이 바꿀 것이 없게 했습니다.</p>
+      <p>저는 다음 사람이 바로 이어받을 수 있게 남기는 것까지가 제 일이라고 생각합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">PROJECTS</p>
+    <h2>이렇게 만들어 왔습니다</h2>
+    <div class="projects">
+
+      <article class="card">
+        <div class="shot"><img src="img/od2.jpg" alt="오디 추천 후보 화면"><img src="img/od.jpg" alt="오디 추천 이유 화면"><img src="img/od3.jpg" alt="오디 장소 확정 화면"></div>
+        <div class="body">
+          <p class="when">2026.11 ~ 진행 중 | 팀 프로젝트 3인</p>
+          <h3>오디(O'D): 약속 동네 추천 서비스</h3>
+          <p class="one">두 사람의 일정, 출발지, 분위기로 서울 대표 동네 101곳 중 약속 장소를 추천합니다. (웹, Android)</p>
+          <p class="role">역할: 서버와 데이터 연결, 추천 로직 설계 | <b>기여도 100%</b></p>
+          <ul>
+            <li>후보와 순서는 <span class="k">계산</span>이 정하고, Gemini는 추천 이유만 작성</li>
+            <li>장소 추천 기준과 추천 말투 예시 30개를 <span class="k">직접 정함</span></li>
+            <li>출발지 검색은 표를 먼저, 없을 때만 카카오 검색으로 결정</li>
+          </ul>
+          <p class="result">Google Play 비공개 테스트 <span class="k">테스터 12명</span>, 데이터 통합 장애 <span class="k">24분 안에 복구</span></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/jb.jpg" alt="재볼.LAB 채팅 추천 화면"></div>
+        <div class="body">
+          <p class="when">2026.11 (8일) | 팀 프로젝트 3인</p>
+          <h3>재볼.LAB: 치수 맞춤 의류 추천</h3>
+          <p class="one">신체 치수 대비 부위별 여유(cm)와 최종가로 옷 3벌을 추천하는 웹입니다.</p>
+          <p class="role">역할: 개발 주도, 통합, 일정 관리 | <b>기여도 팀 40%</b></p>
+          <ul>
+            <li>설문 32명 중 <span class="k">21명(66%)</span>이 최근 1년 사이즈 실패</li>
+            <li>"<span class="k">AI는 숫자를 만들지 않는다</span>" 원칙을 직접 정함</li>
+            <li>Jira로 팀원 할 일을 나눠 표시하고 개발 방향을 잡음</li>
+          </ul>
+          <p class="result">상품 <span class="k">975개</span> 시뮬레이션으로 기준 변경 영향을 미리 확인 (558개에서 74개로 줄어 보류)</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/di.jpg" alt="AI 다이어리 오늘 화면"></div>
+        <div class="body">
+          <p class="when">2026.09 ~ 10 | 개인 프로젝트</p>
+          <h3>AI 다이어리: 말하듯 기록하는 다이어리</h3>
+          <p class="one">말하거나 적은 기록을 AI가 소비, 일정, 할 일, 사건으로 나눠 주는 웹앱입니다.</p>
+          <p class="role">역할: 기획부터 배포까지 | <b>기여도 100%</b></p>
+          <ul>
+            <li>모델은 기록 종류 구분, <span class="k">금액과 날짜는 서버</span>가 계산</li>
+            <li>직접 테스트로 문제를 찾고, 수정은 AI 코딩 도구에 맡긴 뒤 결과 확인</li>
+          </ul>
+          <p class="result">약 <span class="k">4주</span> 만에 Vercel 배포</p>
+          <p class="link">저장소 비공개, 면접 때 화면 시연 가능</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot text">
+          <div>타정기, DAQ 센서 <span>타정압, 배출압 측정</span></div>
+          <div>LabVIEW 서버 <span>27바이트 메시지</span></div>
+          <div class="me">Python 판정 (본인) <span>판정 + 규칙 필터</span></div>
+          <div>회신, 기록 <span>1=OK / 0=NG, CSV</span></div>
+        </div>
+        <div class="body">
+          <p class="when">2026.01 ~ 07 | 실무 경험, 연구보조원</p>
+          <h3>케이에스텍: 불량 판정 프로그램 전환</h3>
+          <p class="one">타정기 불량 판정 프로그램을 MATLAB에서 Python으로 옮기고, 장비 연동은 그대로 유지했습니다.</p>
+          <p class="role">역할: 판정 프로그램 개발, 장비 연동 | <b>기여도 100%</b> (실험은 지도교수와 공동)</p>
+          <ul>
+            <li>공식 사양서 없이 실험으로 TCP 통신 규약 분석</li>
+            <li>기존 판정을 재구현해 <span class="k">같은 데이터로 비교</span></li>
+          </ul>
+          <p class="result">기존 판정 일치율 <span class="k">87.1%</span> (기존 모델 85.2%), 현장 재학습 <span class="k">약 21초</span></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/cf.jpg" alt="추적형 쿨링포그 프로토타입"></div>
+        <div class="body">
+          <p class="when">2025.08 ~ 12 | 팀 프로젝트 5인 (타 대학 전자공학과 공동)</p>
+          <h3>추적형 쿨링포그: 장치 제어 서버</h3>
+          <p class="one">열화상으로 더운 개체를 찾아 물을 뿌리는 축사 냉방장치를 웹에서 보고 조작합니다.</p>
+          <p class="role">역할: 서버, 장치 통신, 웹 | <b>기여도 팀 30%</b></p>
+          <ul>
+            <li>장치와 웹을 <span class="k">서버 한 곳에서 중계</span>하자고 제안</li>
+            <li>전공이 다른 팀과 주고받을 메시지를 <span class="k">문서로 합의</span></li>
+          </ul>
+          <p class="result">온도 인식부터 실제 분무까지 시연 성공, <span class="k">DSC 프론티어 혁신상</span></p>
+          <p class="link"><a href="https://github.com/eunbel22/cooling-fog-dashboard">github.com/eunbel22/cooling-fog-dashboard</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/kb.jpg" alt="Kirby 홈 시안 비교와 최종 화면"></div>
+        <div class="body">
+          <p class="when">2025.08 ~ 09 | 창업동아리 4인</p>
+          <h3>Kirby: 테니스 훈련 로봇 앱</h3>
+          <p class="one">공을 쏘고 주워 오는 테니스 훈련 로봇을 조작하고 기록을 보는 모바일 앱입니다.</p>
+          <p class="role">역할: 프론트 기틀, 앱 화면 | <b>기여도 앱 50%</b></p>
+          <ul>
+            <li>앱 프론트 기틀을 세우고 6개 화면 구현</li>
+            <li>색상 의견이 갈리자 <span class="k">피그마 시안</span>을 만들어 <span class="k">팀원 투표</span>로 결정</li>
+          </ul>
+          <p class="result">2025 KNU 창업경진대회 <span class="k">대상, 특별상</span></p>
+          <p class="link"><a href="https://github.com/SECOND-Kirby/Kirby-Client">github.com/SECOND-Kirby/Kirby-Client</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/tb.jpg" alt="박물관 가이드 로봇 관람 화면"></div>
+        <div class="body">
+          <p class="when">2025.07 | ROS2 교육과정 5인</p>
+          <h3>박물관 가이드 로봇 (TurtleBot3, ROS2)</h3>
+          <p class="one">관람객의 연령, 관심 분야, 관람 시간에 맞춰 전시물을 추천하고 로봇이 안내합니다.</p>
+          <p class="role">역할: 디스플레이 UI, 데모 시나리오 | <b>기여도 팀 20%</b></p>
+          <ul>
+            <li>팀원 모듈과 주고받을 <span class="k">ROS2 토픽</span>을 정의</li>
+            <li>로봇이 없는 PC에서도 <span class="k">시뮬레이션</span>으로 데모 점검</li>
+          </ul>
+          <p class="result">관람객 등록부터 추천 코스 안내, 관람 리포트까지 데모 완성</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="shot"><img src="img/pt.jpg" alt="Porty 프롬프트 단계별 답변 정확도 그래프"></div>
+        <div class="body">
+          <p class="when">2025.03 ~ 12 | 캡스톤디자인 4인</p>
+          <h3>Porty: RAG 대학 챗봇</h3>
+          <p class="one">학교에 흩어진 학사, 셔틀, 식단 정보를 대신 찾아 답해 주는 챗봇입니다.</p>
+          <p class="role">역할: AI 서버 | <b>기여도 팀 25%</b></p>
+          <ul>
+            <li><span class="k">고정 평가 세트</span>로 프롬프트를 한 단계씩 비교</li>
+            <li>팀원의 Spring Boot 게이트웨이와 요청 형식을 맞춤</li>
+          </ul>
+          <p class="result">답변 정확도 <span class="k">30%에서 73%로</span>, 학술대회 포스터 논문 2편</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <p class="eyebrow">PATH</p>
+    <h2>걸어온 길</h2>
+    <div class="path">
+      <ul class="timeline">
+        <li class="big"><p class="d">2026.07 ~ 지금</p><p class="t">멀티캠퍼스 AI.M 교육과정</p><p class="s">LLM, RAG, AI Agent와 AI 프로덕트 기획을 배우며 팀 프로젝트 재볼.LAB, 오디를 기획부터 배포까지</p></li>
+        <li><p class="d">2026.09 ~ 10</p><p class="t">개인 프로젝트 AI 다이어리</p><p class="s">혼자 기획하고 4주 만에 배포</p></li>
+        <li class="big"><p class="d">2026.01 ~ 07</p><p class="t">케이에스텍 연구보조원</p><p class="s">불량 판정 프로그램을 Python으로 전환, 운영 지침서 작성</p></li>
+        <li><p class="d">2025</p><p class="t">팀 프로젝트와 수상</p><p class="s">Porty, 쿨링포그, Kirby, 박물관 가이드 로봇</p></li>
+        <li class="big"><p class="d">2024.09 ~ 12</p><p class="t">케이에스텍 개발부 인턴</p><p class="s">회사 웹사이트를 디자인부터 배포까지, 유지보수 가이드 전달</p></li>
+      </ul>
+      <div class="side">
+        <h3>수상 7건</h3>
+        <ul>
+          <li><span class="d">2026.02</span>KNU 우수창업동아리</li>
+          <li><span class="d">2025.12</span>DSC 프론티어 혁신상 (쿨링포그)</li>
+          <li><span class="d">2025.11</span>KNU 창업경진대회 대상, 특별상</li>
+          <li><span class="d">2025.10</span>e-브레인 은상</li>
+          <li><span class="d">2025.02</span>학회 아이디어 최우수상</li>
+          <li><span class="d">2025.01</span>실전기술 창업캠프 우수상</li>
+          <li><span class="d">2024.01</span>예비창업 장려상</li>
+        </ul>
+        <h3>자격증</h3>
+        <ul>
+          <li>SQLD</li>
+          <li>정보처리기사</li>
+          <li>컴퓨터활용능력 2급</li>
+        </ul>
+        <h3>활동</h3>
+        <ul>
+          <li><span class="d">2023 ~ 2026</span>기숙사 층장 (근무 스케줄 관리, 민원 대응)</li>
+          <li><span class="d">2023, 2025</span>한국장학재단 사회리더 멘토링</li>
+          <li><span class="d">2023.09</span>데이터 안심구역 서포터즈 (카드뉴스 제작)</li>
+        </ul>
+        <h3>주로 쓰는 도구</h3>
+        <div class="tools">
+          <span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>React Native</span>
+          <span>Firebase</span><span>PostgreSQL</span><span>MySQL</span><span>Git</span><span>Jira</span><span>Claude Code</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft contact" id="contact">
+  <div class="wrap">
+    <h2>함께 일할 기회를 기다립니다</h2>
+    <p>불편을 찾고, 기준을 세우고, 끝까지 확인하는 사람이 필요하다면 연락 주세요.</p>
+    <div class="links">
+      <a class="main" href="mailto:portfolio22keb@gmail.com">portfolio22keb@gmail.com</a>
+      <a href="https://github.com/eunbel22">GitHub</a>
+      <a href="https://newchallenge26.tistory.com/">기획 기록 블로그</a>
+    </div>
+  </div>
+</section>
+
+<footer>2026 김은별</footer>
+
+</body>
+</html>
